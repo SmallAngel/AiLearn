@@ -6,7 +6,7 @@
 
 ## 配套代码
 
-代码位于 [`code/stage0/`](../../code/stage0/)：
+代码位于 [`code/`](./code/)：
 
 | 文件 | 说明 |
 |------|------|
@@ -38,7 +38,7 @@ source .venv/bin/activate
 进入代码目录后安装：
 
 ```bash
-cd code/stage0
+cd code
 pip install -r requirements.txt
 ```
 

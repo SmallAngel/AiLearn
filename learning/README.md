@@ -19,19 +19,19 @@
 ## 目录结构
 
 ```
-ai-llm-agent-learning-plan/   # 仅存放计划文档（Markdown）
+learning/                      # 学习路线：计划 + 资料 + 代码 + 过程记录
 ├── README.md                  # 本文件：总计划
 ├── learning-progress.md       # 进度跟踪表
-├── stage0/README.md           # 阶段 0 · 地图与最小调用
-├── stage1/                    # 阶段 1 · LLM 应用基础（W1–W3）
-├── stage2/                    # 阶段 2 · RAG 检索增强（W4–W6）
-├── stage3/                    # 阶段 3 · Workflow 与 ReAct Agent（W7–W9）
-└── stage4/                    # 阶段 4 · 工程化上线（W10–W12）
+├── stage0/                    # 阶段 0 · 地图与最小调用
+│   ├── README.md              # 阶段计划
+│   ├── week*.md               # 该阶段的学习资料（周计划）
+│   ├── code/                  # 该阶段可运行代码
+│   └── notes/                 # 该阶段的学习过程 / 编写过程记录
+├── stage1/ … stage4/          # 同上结构（W1–W12）
+└── 7.周复盘/                  # 周复盘归档
 ```
 
-配套资源在仓库其他目录：
-
-- `code/stage0/` — 阶段 0 的可运行代码
+每个阶段目录自包含：计划、资料、代码、过程记录都在一处，不再跨目录跳转。技术笔记另见仓库根的 [`AiNote/`](../AiNote/)。
 
 ---
 
