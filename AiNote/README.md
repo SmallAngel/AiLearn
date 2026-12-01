@@ -17,8 +17,8 @@
 
 ### 图片资源
 
-笔记截图统一放在 `6.工具与安装/python/.assets/md_imge/`，md 中用相对路径引用，例如
-`../../../.assets/md_imge/xxx.png`。新增图片请放进这个共享目录，不要在各笔记下再建 `md_imge`。
+笔记截图统一放在 `6.工具与安装/python/assets/md_imge/`，md 中用相对路径引用，例如
+`../../assets/md_imge/xxx.png`。新增图片请放进这个共享目录，不要在各笔记下再建 `md_imge`。
 
 
 ## 命名约定
