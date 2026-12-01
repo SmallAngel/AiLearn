@@ -10,7 +10,7 @@ py -m pip install [options] [-e] <local project path> ...
 py -m pip install [options] <archive url/path> ...
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 ## Description
 
@@ -232,7 +232,7 @@ Since version 6.0, pip also supports specifiers containing [environment markers]
 > SomeProject; sys_platform == 'win32'
 > ```
 >
-> ![Copy to clipboard](md_imge/copy-button.svg)
+> ![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Since version 19.1, pip also supports [direct references](https://www.python.org/dev/peps/pep-0440/#direct-references) like so:
 
@@ -240,7 +240,7 @@ Since version 19.1, pip also supports [direct references](https://www.python.org
 > SomeProject @ file:///somewhere/...
 > ```
 >
-> ![Copy to clipboard](md_imge/copy-button.svg)
+> ![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Environment markers are supported in the command line and in requirements files.
 
@@ -262,7 +262,7 @@ The `--global-option` and `--install-option` options are used to pass options to
 >                   --install-option="--no-compile"
 > ```
 >
-> ![Copy to clipboard](md_imge/copy-button.svg)
+> ![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 The above translates roughly into running FooProject’s `setup.py` script as:
 
@@ -270,7 +270,7 @@ The above translates roughly into running FooProject’s `setup.py` script as:
 > python setup.py --no-user-cfg install --prefix='/usr/local' --no-compile
 > ```
 >
-> ![Copy to clipboard](md_imge/copy-button.svg)
+> ![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Note that the only way of giving more than one option to `setup.py` is through multiple `--global-option` and `--install-option` options, as shown in the example above. The value of each option is passed as a single argument to the `setup.py` script. Therefore, a line such as the following is invalid and would result in an installation error.
 
@@ -279,7 +279,7 @@ Note that the only way of giving more than one option to `setup.py` is through m
 FooProject >= 1.2 --install-option="--prefix=/usr/local --no-compile"
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 
 
@@ -318,7 +318,7 @@ other_dir
 some_other_file
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Then, to install from this repository, the syntax would be:
 
@@ -330,7 +330,7 @@ Windows
 py -m pip install -e "vcs+protocol://repo_url/#egg=pkg&subdirectory=pkg_dir"
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 #### GIT
 
@@ -349,7 +349,7 @@ Here are the supported forms:
 [-e] git+file:///home/user/projects/MyProject#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Passing a branch name, a commit hash, a tag name or a git ref is possible like so:
 
@@ -360,7 +360,7 @@ Passing a branch name, a commit hash, a tag name or a git ref is possible like s
 [-e] git+https://git.example.com/MyProject.git@refs/pull/123/head#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 When passing a commit hash, specifying a full hash is preferable to a partial hash because a full hash allows pip to operate more efficiently (e.g. by making fewer network calls).
 
@@ -377,7 +377,7 @@ Here are the supported forms:
 [-e] hg+file:///home/user/projects/MyProject#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 You can also specify a revision number, a revision hash, a tag name or a local branch name like so:
 
@@ -388,7 +388,7 @@ You can also specify a revision number, a revision hash, a tag name or a local b
 [-e] hg+http://hg.example.com/MyProject@special_feature#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 #### SUBVERSION
 
@@ -402,7 +402,7 @@ Here are some of the supported forms:
 [-e] svn+ssh://user@svn.example.com/MyProject#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 You can also give specific revisions to an SVN URL, like so:
 
@@ -411,7 +411,7 @@ You can also give specific revisions to an SVN URL, like so:
 [-e] svn+http://svn.example.com/svn/MyProject/trunk@2019#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 which will check out revision 2019. `@{20080101}` would also check out the revision from 2008-01-01. You can only check out specific revisions using `-e svn+...`.
 
@@ -429,7 +429,7 @@ Here are the supported forms:
 [-e] bzr+lp:MyProject#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Tags or revisions can be installed like so:
 
@@ -438,7 +438,7 @@ Tags or revisions can be installed like so:
 [-e] bzr+http://bzr.example.com/MyProject/trunk@v1.0#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 #### USING ENVIRONMENT VARIABLES
 
@@ -449,7 +449,7 @@ Since version 10, pip also makes it possible to use environment variables which 
 [-e] git+https://${AUTH_USER}:${AUTH_PASSWORD}@git.example.com/MyProject#egg=MyProject
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 Note
 
@@ -522,7 +522,7 @@ FooProject == 1.2 --hash=sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e
                   --hash=sha256:486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7
 ```
 
-![Copy to clipboard](md_imge/copy-button.svg)
+![Copy to clipboard](../../../.assets/md_imge/copy-button.svg)
 
 (The ability to use multiple hashes is important when a package has both binary and source distributions or when it offers binary distributions for a variety of platforms.)
 
