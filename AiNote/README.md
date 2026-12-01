@@ -9,7 +9,7 @@
 | `1.基础` | 核心概念、行业认知、产品分类 | 阶段 0 |
 | `2.Prompt工程` | Prompt 结构、流式输出、结构化输出、工具调用 | 阶段 1 |
 | `3.RAG` | 解析分块、Embedding、检索重排、评估 | 阶段 2 |
-| `4.Agent与Workflow` | Workflow 编排、ReAct、MCP、记忆 | 阶段 3 |
+| `4.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
 | `5.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
 | `6.工具与安装` | 环境配置、软件安装；`python/` 为既有 Python 笔记（Conda、pip、geopandas） | 全程 |
 | `7.周复盘` | 每周复盘与阶段总结 | 全程 |
