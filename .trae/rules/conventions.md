@@ -8,7 +8,7 @@ alwaysApply: true
 
 - **`AiNote/` 只用来整理 AI 相关技术文档**（概念 / 原理 / 使用手册 / 踩坑）。不属于 AI 主线的内容（学习计划、进度跟踪、可运行代码、学习 / 编写过程记录、周复盘）一律放到仓库根的 `learning/`，不要写进 AiNote。
 - **`learning/`** 是学习路线根目录：每个 `stageN/` 自包含 `README.md`（计划）+ `week*.md`（学习资料）+ `code/`（可运行代码）+ `notes/`（学习 / 编写过程）。引用本阶段代码用相对路径 `./code/`，不要再写跨目录的 `../../code/`。
-- `AiNote/6.工具与安装/` 下的非 AI 工具笔记（Conda、pip、geopandas 等）仅作为 AI 学习路线的配套保留，不在这里扩展与 AI 无关的通用主题。
+- `AiNote/python/`（根级，Python 环境与依赖管理）与 `AiNote/6.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套保留，不扩展与 AI 无关的通用主题。
 
 ## 文档与命名
 

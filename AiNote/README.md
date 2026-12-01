@@ -7,7 +7,7 @@
 > **`AiNote/` 只用来整理 AI 相关技术文档**：概念笔记、原理、工具使用手册、踩坑记录。
 
 - 不属于 AI 主线的内容（学习计划、进度跟踪、可运行代码、学习 / 编写过程记录、周复盘）不放在本目录，统一归仓库根的 [`learning/`](../learning/)。
-- `6.工具与安装/` 下的非 AI 工具笔记（如 Conda、pip、geopandas）仅作为 AI 学习路线的配套环境 / 工具保留，不在这里扩展与 AI 无关的通用主题。
+- `python/`（根级，Python 环境与依赖管理）与 `6.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套环境 / 工具保留，不扩展与 AI 无关的通用主题。
 - 学习过程与个人编写记录先写进 `learning/各阶段/notes/`，沉淀成可复用的技术文档后再迁入本目录。
 
 ## 目录说明
@@ -19,16 +19,75 @@
 | `3.RAG` | 解析分块、Embedding、检索重排、评估 | 阶段 2 |
 | `4.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
 | `5.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
-| `6.工具与安装` | 环境配置、软件安装；`python/` 为既有 Python 笔记（Conda、pip、geopandas） | 全程 |
-| `7.周复盘` | 每周复盘与阶段总结 | 全程 |
+| `6.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/` | 全程 |
+| `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）；AI 学习的配套语言笔记 | 全程 |
+| `skill编写` | Trae Skill 开发脚手架与规范 | 全程 |
 | `模板` | 笔记模板，新建笔记时复制 | — |
 
 ### 图片资源
 
-笔记截图统一放在 `6.工具与安装/python/assets/md_imge/`，md 中用相对路径引用。上溯层数取决于笔记所在目录：
+笔记截图统一放在 `python/assets/md_imge/`，md 中用相对路径引用。上溯层数取决于笔记所在目录：
 `包管理工具/Conda/`、`包管理工具/pip/` 下用 `../../assets/md_imge/xxx.png`，`常用包/`、`功能模块/` 下用
 `../assets/md_imge/xxx.png`。新增图片请放进这个共享目录，不要在各笔记下再建 `md_imge`。
 
+## 笔记索引
+
+> 按目录分组，点击直接跳转。`_待补充_` 表示该阶段目录已建好、笔记尚未迁入。
+
+### 1.基础（阶段 0）
+
+- [入门必懂 AI 核心概念大全](1.基础/AI%20核心概念大全.md)
+- [AI 模型功能分类清单](1.基础/模型功能分类清单.md)
+- [2026 全球 AI 技术栈汇总文档](1.基础/AI相关的产品分类.md)
+
+### 2.Prompt工程（阶段 1）
+
+- [Prompt 工程使用手册](2.Prompt工程/使用手册.md)
+
+### 3.RAG（阶段 2）
+
+_待补充_
+
+### 4.Agent与Workflow（阶段 3）
+
+**MCP/**
+
+- [MCP 是什么](4.Agent与Workflow/MCP/MCP是什么.md)
+- [MCP 快速上手](4.Agent与Workflow/MCP/快速上手.md)
+- [MCP 服务端开发（Python）](4.Agent与Workflow/MCP/服务端开发.md)
+
+### 5.工程化部署（阶段 4）
+
+_待补充_
+
+### 6.工具与安装（全程）
+
+**ollama/**
+
+- [Ollama 安装](6.工具与安装/ollama/安装.md)
+- [Ollama 使用手册](6.工具与安装/ollama/使用手册.md)
+
+**pgvector/**
+
+- [pgvector 安装](6.工具与安装/pgvector/安装.md)
+- [pgvector 使用手册](6.工具与安装/pgvector/使用手册.md)
+- （另有 `pgvector安装.md` 为早期草稿，内容已并入 `安装.md`）
+
+### python（全程）
+
+总索引见 [Python 环境与依赖管理](python/Python-setup.md)
+
+- 包管理工具：[Conda 安装](python/包管理工具/Conda/安装.md) / [Conda 使用手册](python/包管理工具/Conda/使用手册.md) / [pip 安装](python/包管理工具/pip/安装.md) / [pip 使用手册](python/包管理工具/pip/使用手册.md) / [uv 安装](python/包管理工具/uv/安装.md) / [uv 使用手册](python/包管理工具/uv/使用手册.md)
+- 常用包：[GeoPandas](python/常用包/geopandas.md)
+- 功能模块：[批量读取 shp 文件](python/功能模块/批量读取shp文件.md)
+
+### skill编写（全程）
+
+- [Trae CN 完整版 Skill 脚手架（含全部可选子目录）](skill编写/Trae%20CN%20完整版%20Skill%20脚手架（含全部可选子目录）.md)
+
+### 模板
+
+- [概念笔记模板](模板/概念笔记.md)
 
 ## 命名约定
 
