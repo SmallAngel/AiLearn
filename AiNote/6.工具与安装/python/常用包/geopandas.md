@@ -60,7 +60,7 @@ python -c "import geopandas; geopandas.show_versions()"   # 输出各依赖版�
 
 **装完导入不到**
 
-先确认 pip 与 python 是同一个解释器，见 [pip 安装](../包管理工具/pip/安装.md) 第五节。
+先确认 pip 与 python 是同一个解释器，见 [pip 使用手册](../包管理工具/pip/使用手册.md) 第一节。
 
 ## 三、最小示例
 

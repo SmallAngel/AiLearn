@@ -1,6 +1,6 @@
-# 批量读取shp文件
+# 批量读取 shp 文件
 
-
+把目录下所有 shp 逐个写入 PostgreSQL / PostGIS。依赖 `geopandas`、`sqlalchemy`、`geoalchemy2`、`psycopg2`，前者的安装见 [geopandas 安装](../常用包/geopandas.md)。
 
 示例代码：
 
