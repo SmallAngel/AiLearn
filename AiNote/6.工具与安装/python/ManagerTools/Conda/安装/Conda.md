@@ -1,5 +1,9 @@
 # Miniconda软件安装教程（Windows）
 
+<!-- 图片引用说明：所有 ![..](...) 指向 ../../../.assets/md_imge/，即 python/.assets/md_imge。
+     该相对路径依赖本文件位于 python/ManagerTools/Conda/安装/ 这一层级。
+     若移动本文件，必须同步调整引用中的 ../ 数量，否则图片会全部失效。 -->
+
 > * pip  Python 包安装和管理工具。软件文档：[pip - pip documentation v21.1.1 (pypa.io)](https://pip.pypa.io/en/stable/cli/pip/)
 >
 > * Conda 是一个开源的软件包管理系统和环境管理系统，用于安装多个版本的软件包及其依赖关系，并在它们之间轻松切换。 
