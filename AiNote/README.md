@@ -75,10 +75,11 @@ _待补充_
 
 ### python（全程）
 
-总索引见 [Python 环境与依赖管理](python/Python-setup.md)
+- 总索引：[Python 环境与依赖管理](python/Python-setup.md)
+- 语言语法手册：[Python 使用手册](python/使用手册.md)
 
 - 包管理工具：[Conda 安装](python/包管理工具/Conda/安装.md) / [Conda 使用手册](python/包管理工具/Conda/使用手册.md) / [pip 安装](python/包管理工具/pip/安装.md) / [pip 使用手册](python/包管理工具/pip/使用手册.md) / [uv 安装](python/包管理工具/uv/安装.md) / [uv 使用手册](python/包管理工具/uv/使用手册.md)
-- 常用包：[GeoPandas](python/常用包/geopandas.md)
+- 常用包：[OpenAI 使用手册](python/常用包/OpenAI使用手册.md) / [GeoPandas](python/常用包/geopandas.md)
 - 功能模块：[批量读取 shp 文件](python/功能模块/批量读取shp文件.md)
 
 ### skill编写（全程）

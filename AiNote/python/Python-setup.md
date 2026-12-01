@@ -7,6 +7,7 @@
 ```
 python/
 ├── Python-setup.md              # 本文件：总索引
+├── 使用手册.md                  # Python 语言语法手册（基础/数据结构/函数/类/异常/类型注解）
 ├── 包管理工具/
 │   ├── Conda/
 │   │   ├── 安装.md              # Miniconda 安装 + 换清华源
@@ -18,6 +19,7 @@ python/
 │       ├── 安装.md              # uv 安装 + 升级 + 卸载
 │       └── 使用手册.md          # 项目流 / uv pip 兼容层 / Python 版本 / 镜像
 ├── 常用包/
+│   ├── OpenAI使用手册.md        # SDK 参考：安装 / 认证 / 对话 / 流式 / 兼容端点
 │   └── geopandas.md             # 现代安装 + ArcGIS 旧环境记录
 ├── 功能模块/
 │   └── 批量读取shp文件.md       # shp 批量入库示例
@@ -28,12 +30,14 @@ python/
 
 | 我要做什么 | 看这里 |
 |------------|--------|
+| 查 Python 语言语法（数据结构 / 函数 / 类 / 异常 / 类型注解） | `使用手册.md` |
 | 从零装 Python / Conda | `包管理工具/Conda/安装.md` |
 | 创建、切换、导出环境，改默认环境 | `包管理工具/Conda/使用手册.md` |
 | 确认或补装 pip | `包管理工具/pip/安装.md` |
 | 装包 / 查包 / 依赖文件 / 镜像 / 代理 | `包管理工具/pip/使用手册.md` |
 | 装 uv 或升级 uv | `包管理工具/uv/安装.md` |
 | 新项目锁依赖 / 用 uv 替代 pip 提速 | `包管理工具/uv/使用手册.md` |
+| 调大模型 API（对话 / 流式 / 兼容端点切换） | `常用包/OpenAI使用手册.md` |
 | 装 geopandas 这类需要编译的包 | `常用包/geopandas.md` |
 | ArcGIS 自带的 Python 2 里装 geopandas | `常用包/geopandas.md` 第四节 |
 | 批量读取 shp 并写入 PostGIS | `功能模块/批量读取shp文件.md` |
