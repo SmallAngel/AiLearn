@@ -1,16 +1,13 @@
 [project]
-name = "uv-tst"
+name = "uv-package"
 version = "0.1.0"
-description = "Add your description here"
+description = "uv 包/库型项目示例：src 布局，可 import、可生成命令行命令"
 readme = "README.md"
-authors = [
-    { name = "魏青峰", email = "your@email.com" }
-]
 requires-python = ">=3.13"
 dependencies = []
 
 [project.scripts]
-uv-tst = "uv_tst:main"
+uv-package = "uv_package:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

@@ -1,0 +1,7 @@
+[project]
+name = "uv-script"
+version = "0.1.0"
+description = "uv 应用型项目示例：根目录 main.py，直接脚本运行"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
