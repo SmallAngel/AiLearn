@@ -4,11 +4,17 @@ version = "0.1.0"
 description = "uv 包/库型项目示例：src 布局，可 import、可生成命令行命令"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "openai>=3.63.0",
+]
 
 [project.scripts]
-uv-package = "uv_package:main"
+hello = "uv_package:main"
+chat = "uv_package.chat:main"
+
+
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
