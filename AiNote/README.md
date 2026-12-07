@@ -46,7 +46,11 @@
 
 ### 3.RAG（阶段 2）
 
-_待补充_
+- [RAG 是什么](3.RAG/1.RAG%20是什么.md)
+- [文档解析与分块](3.RAG/2.文档解析与分块.md)
+- [Embedding 与向量库](3.RAG/3.Embedding与向量库.md)
+- [检索与重排](3.RAG/4.检索与重排.md)
+- [RAG 评估](3.RAG/5.RAG评估.md)
 
 ### 4.Agent与Workflow（阶段 3）
 
