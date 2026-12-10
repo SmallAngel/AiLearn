@@ -89,7 +89,7 @@ export default defineConfig({
   // README.md 才能当首页
   rewrites: { 'README.md': 'index.md' },
   // 文档内存在指向仓库其他目录（如 ../learning/）和旧文件名的链接，不阻断构建
-  ignoreDeadLinks: true,
+  ignoreDeadLinks: false,
 
   vite: {
     resolve: {
