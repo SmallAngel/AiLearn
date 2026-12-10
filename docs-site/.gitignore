@@ -1,0 +1,7 @@
+# 依赖与构建产物
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+
+# 指向 ../AiNote 的目录联接，由 npm run link 生成
+docs

@@ -1,0 +1,16 @@
+{
+  "name": "ainote-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AiNote 文档站点（VitePress），文档源仍是 ../AiNote",
+  "scripts": {
+    "link": "node scripts/link-docs.mjs",
+    "predev": "npm run link",
+    "dev": "vitepress dev",
+    "prebuild": "npm run link",
+    "build": "vitepress build",
+    "prepreview": "npm run link",
+    "preview": "vitepress preview"
+  }
+}
