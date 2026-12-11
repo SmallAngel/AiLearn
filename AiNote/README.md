@@ -7,7 +7,7 @@
 > **`AiNote/` 只用来整理 AI 相关技术文档**：概念笔记、原理、工具使用手册、踩坑记录。
 
 - 不属于 AI 主线的内容（学习计划、进度跟踪、可运行代码、学习 / 编写过程记录、周复盘）不放在本目录，统一归仓库根的 `learning/`。
-- `python/`（根级，Python 环境与依赖管理）与 `6.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套环境 / 工具保留，不扩展与 AI 无关的通用主题。
+- `python/`（根级，Python 环境与依赖管理）与 `7.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套环境 / 工具保留，不扩展与 AI 无关的通用主题。
 - 学习过程与个人编写记录先写进 `learning/各阶段/notes/`，沉淀成可复用的技术文档后再迁入本目录。
 
 ## 目录说明
@@ -17,18 +17,16 @@
 | `1.基础` | 核心概念、行业认知、产品分类 | 阶段 0 |
 | `2.Prompt工程` | Prompt 结构、流式输出、结构化输出、工具调用 | 阶段 1 |
 | `3.RAG` | 解析分块、Embedding、检索重排、评估 | 阶段 2 |
-| `4.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
-| `5.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
-| `6.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/` | 全程 |
+| `4.Skill编写` | Trae Skill 开发手册与脚手架 | 全程 |
+| `5.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
+| `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
+| `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/` | 全程 |
 | `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）；AI 学习的配套语言笔记 | 全程 |
-| `skill编写` | Trae Skill 开发脚手架与规范 | 全程 |
 | `OpenAI` | OpenAI Python SDK 与兼容端点接口文档 | 阶段 1 起 |
 
 ### 图片资源
 
-笔记截图统一放在 `python/assets/md_imge/`，md 中用相对路径引用。上溯层数取决于笔记所在目录：
-`包管理工具/Conda/`、`包管理工具/pip/` 下用 `../../assets/md_imge/xxx.png`，`常用包/`、`功能模块/` 下用
-`../assets/md_imge/xxx.png`。新增图片请放进这个共享目录，不要在各笔记下再建 `md_imge`。
+笔记截图放在**笔记所在目录下的 `img/` 子目录**，引用写成 `./img/安装.png`（必须带 `./` 前缀，否则 Vite 会把文件名当成 npm 包名导致构建失败）。
 
 ## 笔记索引
 
@@ -52,29 +50,29 @@
 - [检索与重排](3.RAG/4.检索与重排.md)
 - [RAG 评估](3.RAG/5.RAG评估.md)
 
-### 4.Agent与Workflow（阶段 3）
+### 5.Agent与Workflow（阶段 3）
 
 **MCP/**
 
-- [MCP 是什么](4.Agent与Workflow/MCP/MCP是什么.md)
-- [MCP 快速上手](4.Agent与Workflow/MCP/快速上手.md)
-- [MCP 服务端开发（Python）](4.Agent与Workflow/MCP/服务端开发.md)
+- [MCP 是什么](5.Agent与Workflow/MCP/MCP是什么.md)
+- [MCP 快速上手](5.Agent与Workflow/MCP/快速上手.md)
+- [MCP 服务端开发（Python）](5.Agent与Workflow/MCP/服务端开发.md)
 
-### 5.工程化部署（阶段 4）
+### 6.工程化部署（阶段 4）
 
 _待补充_
 
-### 6.工具与安装（全程）
+### 7.工具与安装（全程）
 
 **ollama/**
 
-- [Ollama 安装](6.工具与安装/ollama/安装.md)
-- [Ollama 使用手册](6.工具与安装/ollama/使用手册.md)
+- [Ollama 安装](7.工具与安装/ollama/安装.md)
+- [Ollama 使用手册](7.工具与安装/ollama/使用手册.md)
 
 **pgvector/**
 
-- [pgvector 安装](6.工具与安装/pgvector/安装.md)
-- [pgvector 使用手册](6.工具与安装/pgvector/使用手册.md)
+- [pgvector 安装](7.工具与安装/pgvector/安装.md)
+- [pgvector 使用手册](7.工具与安装/pgvector/使用手册.md)
 - （另有 `pgvector安装.md` 为早期草稿，内容已并入 `安装.md`）
 
 ### python（全程）
@@ -86,19 +84,20 @@ _待补充_
 - 常用包：[GeoPandas](python/常用包/geopandas.md)
 - 功能模块：[批量读取 shp 文件](python/功能模块/批量读取shp文件.md)
 
+### 4.Skill编写（全程）
+
+- [Skill 开发手册](4.Skill编写/Skill%20开发手册.md)
+- [Trae CN 完整版 Skill 脚手架（含全部可选子目录）](4.Skill编写/Trae%20CN%20完整版%20Skill%20脚手架（含全部可选子目录）.md)
+
 ### OpenAI（阶段 1 起）
 
 - 总索引：[OpenAI 手册](OpenAI/1.OpenAI手册.md)
 - 接口文档：[chat-completions](OpenAI/2.chat-completions.md) / [responses](OpenAI/3.responses.md) / [embeddings](OpenAI/4.embeddings.md) / [images](OpenAI/5.images.md) / [audio](OpenAI/6.audio.md) / [files-and-fine-tuning](OpenAI/7.files-and-fine-tuning.md) / [models](OpenAI/8.models.md)
-- 编写约定：[编写规范](OpenAI/编写规范.md)
-
-### skill编写（全程）
-
-- [Trae CN 完整版 Skill 脚手架（含全部可选子目录）](skill编写/Trae%20CN%20完整版%20Skill%20脚手架（含全部可选子目录）.md)
+- 编写约定：`.trae/skills/editor-ainote/references/OpenAI文档编写规范.md`（规范只服务写作，不在本目录、不上站点）
 
 ### 模板
 
-笔记模板不再放在本目录，已随编辑器技能迁移到 `.trae/skills/editor-ainote/概念笔记.md`。
+笔记模板不再放在本目录，已随编辑器技能迁移到 `.trae/skills/editor-ainote/references/文档通用模板.md`。
 
 ## 命名约定
 
@@ -109,7 +108,7 @@ _待补充_
 
 ## 笔记模板
 
-新建笔记时从 `.trae/skills/editor-ainote/概念笔记.md` 复制一份，按结构填写：
+新建笔记时从 `.trae/skills/editor-ainote/references/文档通用模板.md` 复制一份，按结构填写：
 
 - **一句话**：这个概念解决什么问题
 - **关键点**：3–5 条，能直接用的

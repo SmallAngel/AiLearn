@@ -106,7 +106,7 @@ geopandas 不能直接 pip 装，必须先装底层依赖，顺序如下：
 - 在线：https://www.lfd.uci.edu/~gohlke/pythonlibs/ （页面很长，Ctrl+F 搜包名）
 - 备用：百度网盘链接与提取码见原始出处，内含 32 位 Python 2.7 的全套包
 
-![依赖包清单](../assets/md_imge/1667614-20210119130047404-872584156.png)
+![依赖包清单](./img/1667614-20210119130047404-872584156.png)
 
 ### 3. 安装依赖
 
@@ -130,19 +130,19 @@ pip install geopandas
 pip install --ignore-installed --user numpy==1.15.1
 ```
 
-![无法卸载 numpy](../assets/md_imge/1667614-20210119131026803-1845794592.png)
+![无法卸载 numpy](./img/1667614-20210119131026803-1845794592.png)
 
 直接 `pip install numpy` 会提示「已安装」：
 
-![pip install numpy 提示已安装](../assets/md_imge/1667614-20210119131813728-111090179.png)
+![pip install numpy 提示已安装](./img/1667614-20210119131813728-111090179.png)
 
 直接卸载同样失败：
 
-![卸载 numpy 失败](../assets/md_imge/1667614-20210119131914832-1383009289.png)
+![卸载 numpy 失败](./img/1667614-20210119131914832-1383009289.png)
 
-![pip list 查看版本](../assets/md_imge/1667614-20210119132022001-1678351124.png)
+![pip list 查看版本](./img/1667614-20210119132022001-1678351124.png)
 
-![强制安装新版本 numpy](../assets/md_imge/1667614-20210119132343946-107092062.png)
+![强制安装新版本 numpy](./img/1667614-20210119132343946-107092062.png)
 
 numpy 更新后，`pip install geopandas` 即成功。
 
@@ -150,11 +150,11 @@ numpy 更新后，`pip install geopandas` 即成功。
 
 最后可能提示 matplotlib 1.3.0 因缺少 tornado 未装上：
 
-![matplotlib 缺少 tornado](../assets/md_imge/1667614-20210119132834269-301727190.png)
+![matplotlib 缺少 tornado](./img/1667614-20210119132834269-301727190.png)
 
 尝试安装 tornado 会报「需要 Python 2.7.9+ 或 3.4+」，而 ArcGIS 10.3 自带的是 2.7.8，因此**跳过即可**——不影响读数据与空间运算，只影响绘图。
 
-![tornado 版本不满足](../assets/md_imge/1667614-20210119133233888-50410448.png)
+![tornado 版本不满足](./img/1667614-20210119133233888-50410448.png)
 
 ## 五、避坑小结
 

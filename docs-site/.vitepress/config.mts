@@ -56,7 +56,7 @@ function scanDir(dir: string, groupName: string, depth: number): SidebarItem {
   for (const entry of entries) {
     if (entry.isDirectory()) {
       const sub = scanDir(path.join(dir, entry.name), entry.name, depth + 1)
-      if (sub.items && sub.items.length > 0) items.push(sub) // 空目录（如 5.工程化部署）不显示
+      if (sub.items && sub.items.length > 0) items.push(sub) // 空目录（如 6.工程化部署）不显示
     } else if (entry.name.endsWith('.md')) {
       items.push({ text: toTitle(entry.name), link: toRoute(path.join(dir, entry.name)) })
     }
