@@ -1,0 +1,39 @@
+/**
+ * AiNote 文档站样式覆盖
+ *
+ * VitePress 默认值：整体布局最宽 1440px，有右侧目录时正文最宽 688px。
+ * 中文技术笔记表格和代码较多，688px 会把表格挤成多行，这里放宽正文宽度。
+ *
+ * 注意：默认主题的样式是 Vue scoped 的，选择器带 [data-v-xxx] 属性，
+ * 单纯写 .VPDoc.has-aside .content-container 权重不够，会被 688px 覆盖。
+ * 这里把类名重复一次提高权重，不要用 !important。
+ */
+:root {
+  /* 整体布局上限，影响侧边栏 + 正文 + 目录的总宽度 */
+  --vp-layout-max-width: 1600px;
+}
+
+/* 有右侧目录时（默认 688px） */
+.VPDoc.has-aside .content-container.content-container {
+  max-width: 920px;
+}
+
+/* 窄屏（<1280px）右侧目录不显示，正文占满可用宽度 */
+@media (max-width: 1279px) {
+  .VPDoc.has-aside .content-container.content-container {
+    max-width: 100%;
+  }
+}
+
+/* ---- 侧边栏缩进 ----
+ * 默认一级标题（1.基础 / 3.RAG 等）贴着侧边栏左边缘，子项才缩进 16px，
+ * 视觉上标题比内容更靠左。这里给一级标题加一个字符的缩进，
+ * 同时把该级的子项容器也右移，保持「标题 < 子项」的层级关系。
+ */
+.VPSidebarItem.level-0 > .item {
+  padding-left: 16px;
+}
+
+.VPSidebarItem.level-0 > .items {
+  padding-left: 32px;
+}
