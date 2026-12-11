@@ -5,11 +5,13 @@
  * - srcDir 直接指向 ../AiNote，文档不复制、不搬移，改完 md 刷新即可看到
  * - 侧边栏在构建时扫描 AiNote 目录自动生成，新增 md 无需改这里
  * - README.md 重写成 index.md，作为站点首页
+ * - withMermaid 让 md 中的 ```mermaid 代码块渲染成流程图 / 时序图
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
 /** 当前文件所在目录：docs-site/.vitepress */
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -81,61 +83,68 @@ function buildSidebar(): SidebarItem[] {
   return sidebar
 }
 
-export default defineConfig({
-  srcDir: './docs',
-  lang: 'zh-CN',
-  title: 'AiNote',
-  description: 'LLM 应用 / Agent 开发学习笔记',
-  // README.md 才能当首页
-  rewrites: { 'README.md': 'index.md' },
-  // 死链检查保持开启：md 里的相对链接必须指向真实文件
-  ignoreDeadLinks: false,
+export default withMermaid(
+  defineConfig({
+    srcDir: './docs',
+    lang: 'zh-CN',
+    title: 'AiNote',
+    description: 'LLM 应用 / Agent 开发学习笔记',
+    // README.md 才能当首页
+    rewrites: { 'README.md': 'index.md' },
+    // 死链检查保持开启：md 里的相对链接必须指向真实文件
+    ignoreDeadLinks: false,
 
-  markdown: {
-    // 代码高亮：暗色用 VS Code Dark+，与 WebGL/doc 的配色一致
-    theme: { light: 'github-light', dark: 'dark-plus' },
-  },
-
-  vite: {
-    resolve: {
-      // docs 是指向 ../AiNote 的目录联接；保留联接路径而非真实路径，
-      // 这样 md 的相对引用能从 docs-site/node_modules 解析到依赖
-      preserveSymlinks: true,
+    markdown: {
+      // 代码高亮：暗色用 VS Code Dark+，与 WebGL/doc 的配色一致
+      theme: { light: 'github-light', dark: 'dark-plus' },
     },
-    server: {
-      // 允许读取仓库根，md 里的图片在 ../AiNote 之外也能加载
-      fs: { allow: [path.resolve(HERE, '../..')] },
-    },
-  },
 
-  themeConfig: {
-    nav: [{ text: '首页', link: '/' }],
-    sidebar: buildSidebar(),
-    outline: { level: [2, 3], label: '本页目录' },
-    outlineTitle: '本页目录',
-    docFooter: { prev: '上一篇', next: '下一篇' },
-    returnToTopLabel: '回到顶部',
-    sidebarMenuLabel: '文档目录',
-    darkModeSwitchLabel: '主题',
-    lightModeSwitchTitle: '切换到浅色模式',
-    darkModeSwitchTitle: '切换到深色模式',
-    lastUpdated: { text: '最后更新' },
-    search: {
-      provider: 'local',
-      options: {
-        translations: {
-          button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
-          modal: {
-            noResultsText: '没有找到结果',
-            resetButtonTitle: '清除查询',
-            footer: {
-              selectText: '选择',
-              navigateText: '切换',
-              closeText: '关闭',
+    // mermaid 运行时配置：跟随站点明暗主题
+    mermaid: {
+      theme: 'default',
+    },
+
+    vite: {
+      resolve: {
+        // docs 是指向 ../AiNote 的目录联接；保留联接路径而非真实路径，
+        // 这样 md 的相对引用能从 docs-site/node_modules 解析到依赖
+        preserveSymlinks: true,
+      },
+      server: {
+        // 允许读取仓库根，md 里的图片在 ../AiNote 之外也能加载
+        fs: { allow: [path.resolve(HERE, '../..')] },
+      },
+    },
+
+    themeConfig: {
+      nav: [{ text: '首页', link: '/' }],
+      sidebar: buildSidebar(),
+      outline: { level: [2, 3], label: '本页目录' },
+      outlineTitle: '本页目录',
+      docFooter: { prev: '上一篇', next: '下一篇' },
+      returnToTopLabel: '回到顶部',
+      sidebarMenuLabel: '文档目录',
+      darkModeSwitchLabel: '主题',
+      lightModeSwitchTitle: '切换到浅色模式',
+      darkModeSwitchTitle: '切换到深色模式',
+      lastUpdated: { text: '最后更新' },
+      search: {
+        provider: 'local',
+        options: {
+          translations: {
+            button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+            modal: {
+              noResultsText: '没有找到结果',
+              resetButtonTitle: '清除查询',
+              footer: {
+                selectText: '选择',
+                navigateText: '切换',
+                closeText: '关闭',
+              },
             },
           },
         },
       },
     },
-  },
-})
+  })
+)
