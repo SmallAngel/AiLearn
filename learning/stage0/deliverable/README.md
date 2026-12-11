@@ -1,4 +1,4 @@
-# 阶段 0 · 地图与最小调用
+# 交付物 0 · 命令行对话（chat.py）
 
 ## 目标
 
@@ -111,13 +111,6 @@ python chat.py
 
 每次回复后会打印耗时和 token 用量（prompt + completion = total），方便记录验收数据。
 
-## 验收标准
-
-- [ ] 能跑通对话
-- [ ] 能解释 messages 数组如何滚动
-- [ ] 能说清 temperature=0 和 temperature=1 的差别
-- [ ] 记录 10 次调用的 token 数、耗时、费用（费用 = token 用量 × 提供商单价）
-
 ## 下一步
 
-完成后进入 [阶段 1：LLM 应用基础](../../stage1/README.md)
+完成后进入 [阶段 1：LLM 应用基础](../../0.plan/2.阶段1-LLM应用基础.md)

@@ -7,8 +7,8 @@ alwaysApply: true
 ## 目录职责
 
 - **`AiNote/` 只用来整理 AI 相关技术文档**（概念 / 原理 / 使用手册 / 踩坑）。不属于 AI 主线的内容（学习计划、进度跟踪、可运行代码、学习 / 编写过程记录、周复盘）一律放到仓库根的 `learning/`，不要写进 AiNote。
-- **`learning/`** 是学习路线根目录：每个 `stageN/` 自包含 `README.md`（计划）+ `week*.md`（学习资料）+ `code/`（可运行代码）+ `notes/`（学习 / 编写过程）。引用本阶段代码用相对路径 `./code/`，不要再写跨目录的 `../../code/`。
-- **`stageN/code/` 下按项目分包**：一个项目一个独立子目录（如 `code/0day/`、`code/uv_tst/`），该项目的学习与练习代码都放在自己的包内，不在 `code/` 根目录平铺脚本。
+- **`learning/`** 是学习路线根目录：阶段计划统一放 `learning/0.plan/`（一个阶段一篇，含目标、学什么、验收、避坑、每周笔记记录），周学习资料放 `learning/0.plan/stageN/week*.md`；每个 `stageN/` 只放代码，固定两个子目录：`practice/`（学习过程代码，按周建 `w1-xxx/`）与 `deliverable/`（本阶段提交物）。`learning/README.md` 只放总览与导航。
+- **`stageN/` 下按项目分包**：`practice/` 里一周一个子目录（如 `stage1/practice/w1-prompt/`），`deliverable/` 里放该项目提交物（如 `stage0/deliverable/`、`stage3/deliverable/react-agent/`），不在阶段根目录平铺脚本。
 - `AiNote/python/`（根级，Python 环境与依赖管理）与 `AiNote/7.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套保留，不扩展与 AI 无关的通用主题。
 
 ## 文档与命名

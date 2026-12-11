@@ -5,7 +5,7 @@ uv 包/库型项目示例：代码放在 `src/uv_package/` 下，单个顶层包
 ## 运行
 
 ```bash
-cd learning/stage0/code/uv_tst/uv_package
+cd learning/stage0/practice/uv_tst/uv_package
 uv sync             # 创建 .venv 并安装项目本身
 uv run hello        # 运行命令行入口
 ```

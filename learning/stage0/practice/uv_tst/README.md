@@ -21,11 +21,11 @@ stage0 的 uv 练习根目录，用两个子项目对比 **应用型** 与 **包
 
 ```bash
 # 应用型
-cd learning/stage0/code/uv_tst/uv_script
+cd learning/stage0/practice/uv_tst/uv_script
 uv run main.py
 
 # 包 / 库型
-cd learning/stage0/code/uv_tst/uv_package
+cd learning/stage0/practice/uv_tst/uv_package
 uv sync
 uv run hello
 ```
