@@ -95,8 +95,8 @@ export default withMermaid(
     ignoreDeadLinks: false,
 
     markdown: {
-      // 代码高亮：暗色用 VS Code Dark+，与 WebGL/doc 的配色一致
-      theme: { light: 'github-light', dark: 'dark-plus' },
+      // 代码高亮：明暗都用 VS Code 配色（Light+ / Dark+），保证两套主题观感一致
+      theme: { light: 'light-plus', dark: 'dark-plus' },
     },
 
     // mermaid 运行时配置：跟随站点明暗主题
@@ -109,6 +109,11 @@ export default withMermaid(
         // docs 是指向 ../AiNote 的目录联接；保留联接路径而非真实路径，
         // 这样 md 的相对引用能从 docs-site/node_modules 解析到依赖
         preserveSymlinks: true,
+      },
+      optimizeDeps: {
+        // mermaid 是 ESM + 嵌套 chunk，且依赖 fastdom 这类 CJS 包；
+        // 显式预构建，避免 dev 下 "does not provide an export named 'default'"
+        include: ['mermaid', 'fastdom'],
       },
       server: {
         // 允许读取仓库根，md 里的图片在 ../AiNote 之外也能加载

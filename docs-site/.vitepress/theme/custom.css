@@ -128,4 +128,111 @@ html.dark {
   background: transparent;
 }
 
+/* ---- Mermaid 图表：缩放 / 拖拽 / 全屏 ----
+ * 操作栏由 theme/mermaid-zoom.ts 注入，样式跟随明暗主题的 CSS 变量。
+ */
+.mermaid-zoom {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+
+.mermaid-zoom > svg {
+  transform-origin: 50% 50%;
+  transition: transform 0.15s ease-out;
+  cursor: grab;
+  user-select: none;
+}
+
+.mermaid-zoom.is-panning > svg {
+  transition: none;
+  cursor: grabbing;
+}
+
+.mermaid-zoom:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--vp-c-bg);
+}
+
+.mermaid-zoom:fullscreen > svg {
+  max-width: 94vw;
+  max-height: 88vh;
+}
+
+.diagram-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-elv);
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.1),
+    0 1px 3px rgba(15, 23, 42, 0.08);
+  opacity: 0.9;
+  transition: opacity 0.15s;
+}
+
+.diagram-actions:hover,
+.diagram-actions:focus-within,
+.mermaid-zoom:hover .diagram-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .diagram-actions {
+    opacity: 1;
+  }
+}
+
+.diagram-actions button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    transform 0.1s;
+}
+
+.diagram-actions button:hover {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+}
+
+.diagram-actions button:active {
+  transform: scale(0.92);
+}
+
+.diagram-actions button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
+
+.diagram-zoom-pct {
+  min-width: 44px;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+
 

@@ -4,18 +4,19 @@
   "private": true,
   "type": "module",
   "description": "AiNote 文档站点（VitePress），文档源仍是 ../AiNote",
-  "packageManager": "pnpm@10.12.1",
   "scripts": {
     "link": "node scripts/link-docs.mjs",
-    "predev": "pnpm run link",
+    "predev": "npm run link",
     "dev": "vitepress dev",
-    "prebuild": "pnpm run link",
+    "prebuild": "npm run link",
     "build": "vitepress build",
-    "prepreview": "pnpm run link",
+    "prepreview": "npm run link",
     "preview": "vitepress preview"
   },
   "devDependencies": {
+    "debug": "^4.4.1",
     "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
     "vitepress-plugin-mermaid": "^2.0.17"
   }
 }
