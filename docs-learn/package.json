@@ -1,0 +1,22 @@
+{
+  "name": "ainote-learn-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "学习计划站点（VitePress），文档源仍是 ../learning/0.plan",
+  "scripts": {
+    "link": "node scripts/link-docs.mjs",
+    "predev": "npm run link",
+    "dev": "vitepress dev --port 5174",
+    "prebuild": "npm run link",
+    "build": "vitepress build",
+    "prepreview": "npm run link",
+    "preview": "vitepress preview --port 5174"
+  },
+  "devDependencies": {
+    "debug": "^4.4.3",
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
