@@ -37,3 +37,95 @@
 .VPSidebarItem.level-0 > .items {
   padding-left: 32px;
 }
+
+/* ---- 暗色配色 ----
+ * 取色参考 WebGL/doc/viewer.css 的暗色 token：
+ *   背景 #0c1220 / 正文 #aeb9cc / 标题 #c5d0e0
+ *   链接 #7eb8d9 / 强调金 #d4b56a / 边框 rgba(140,170,255,.2)
+ * 只覆盖暗色模式（html.dark），浅色模式保持 VitePress 默认。
+ */
+html.dark {
+  /* 背景层级：页面 / 侧边栏导航 / 浮层 / 次级块 */
+  --vp-c-bg: #0c1220;
+  --vp-c-bg-alt: #0a1020;
+  --vp-c-bg-elv: #101a2c;
+  --vp-c-bg-soft: #121c30;
+
+  /* 文本层级：标题 / 正文 / 次要说明 */
+  --vp-c-text-1: #c5d0e0;
+  --vp-c-text-2: #aeb9cc;
+  --vp-c-text-3: rgba(174, 185, 204, 0.45);
+
+  /* 边框与分隔线，带一点蓝调 */
+  --vp-c-border: rgba(140, 170, 255, 0.2);
+  --vp-c-divider: rgba(140, 170, 255, 0.16);
+  --vp-c-gutter: #0c1220;
+
+  /* 品牌色：链接蓝为主，金色作强调 */
+  --vp-c-brand-1: #7eb8d9;
+  --vp-c-brand-2: #93c8e6;
+  --vp-c-brand-3: #6aa8cc;
+  --vp-c-brand-soft: rgba(126, 184, 217, 0.16);
+
+  /* 行内代码与代码块，和 viewer.css 的 --doc-code-* 对齐 */
+  --vp-c-default-soft: rgba(90, 120, 180, 0.18);
+  --vp-code-block-bg: #0a101e;
+  --vp-code-block-color: #d4d4d4;
+  --vp-code-color: #9cdcfe;
+  --vp-code-bg: rgba(90, 120, 180, 0.18);
+
+  /* 提示块：tip 用链接蓝，warning 用强调金 */
+  --vp-c-tip-1: #7eb8d9;
+  --vp-c-tip-soft: rgba(126, 184, 217, 0.14);
+  --vp-c-warning-1: #d4b56a;
+  --vp-c-warning-soft: rgba(212, 181, 106, 0.14);
+}
+
+/* ---- 滚动条 ----
+ * 参考 WebGL/doc/viewer.css：8px 细条、透明轨道、半透明圆角滑块。
+ * 暗色用蓝调，浅色用中性灰，避免在浅色背景上出现刺眼的深色块。
+ */
+:root {
+  --scroll-thumb: rgba(100, 116, 139, 0.35);
+  --scroll-thumb-hover: rgba(100, 116, 139, 0.55);
+}
+
+html.dark {
+  --scroll-thumb: rgba(126, 182, 255, 0.28);
+  --scroll-thumb-hover: rgba(126, 182, 255, 0.45);
+}
+
+/* Firefox 走标准属性；Chrome 121+ 也认这两个，会覆盖下面的 ::-webkit 规则 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+/* Chromium / Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+

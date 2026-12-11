@@ -88,8 +88,13 @@ export default defineConfig({
   description: 'LLM 应用 / Agent 开发学习笔记',
   // README.md 才能当首页
   rewrites: { 'README.md': 'index.md' },
-  // 文档内存在指向仓库其他目录（如 ../learning/）和旧文件名的链接，不阻断构建
+  // 死链检查保持开启：md 里的相对链接必须指向真实文件
   ignoreDeadLinks: false,
+
+  markdown: {
+    // 代码高亮：暗色用 VS Code Dark+，与 WebGL/doc 的配色一致
+    theme: { light: 'github-light', dark: 'dark-plus' },
+  },
 
   vite: {
     resolve: {
