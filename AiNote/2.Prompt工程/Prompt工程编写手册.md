@@ -1,4 +1,4 @@
-# Prompt 工程使用手册
+# Prompt 工程编写手册
 
 ## 介绍
 
@@ -48,26 +48,44 @@ Prompt（提示词）是你和大模型之间的「指令」。同样一个模�
 <必须遵守的规则>
 ```
 
-对比示例：
+对比示例。先看反例——信息太少，模型只能猜：
 
 ```text
-❌ 模糊：帮我看看这段代码有没有问题。
+帮我看看这段代码有没有问题。
+```
 
-✅ 清晰：
+再补上五要素：
+
+```text
 你是一名资深 Python 工程师。
 审查下面这段代码的安全风险。
 
 代码：
-```python
-import os
-os.system(f"rm -rf {path}")
-```
+    import os
+    os.system(f"rm -rf {path}")
 
 要求：
 1. 只指出安全问题，不评价代码风格
 2. 每条给出「风险等级（高/中/低）+ 问题 + 修复建议」
 3. 最多 5 条，没有问题就回答「未发现明显安全风险」
 ```
+
+### 放在哪：system 还是 user
+
+同一段 Prompt，放在不同角色里效果不一样：
+
+- `system`：角色、规则、输出格式、禁止事项——整个会话都成立、不常变的内容；
+- `user`：本次任务和待处理数据，每次请求都可能换；
+- `assistant`：模型自己的历史回复。多轮对话没有魔法，就是每次把整个消息数组重发一遍。
+
+```python
+messages = [
+    {"role": "system", "content": "你是一名资深 Python 工程师，只回答代码安全问题。"},
+    {"role": "user", "content": "审查这段代码：import os; os.system(f'rm -rf {path}')"},
+]
+```
+
+历史越聊越长，迟早顶到上下文窗口，得截断或摘要。一个 token 大概多长、窗口满了会怎样，见 [大模型核心概念讲解](../1.基础/2.大模型核心概念讲解.md)。
 
 ---
 
@@ -111,6 +129,8 @@ os.system(f"rm -rf {path}")
 </document>
 ```
 
+只靠标签挡不住所有注入。生产环境还要：收窄工具权限（能只读就别给写）、对模型输出做校验、危险操作（转账、删数据、发邮件）必须人工确认。
+
 **6. 给模型「退路」**
 要求它在不确定时明说，能显著减少幻觉：
 
@@ -137,7 +157,7 @@ os.system(f"rm -rf {path}")
 
 ### 2. 厂商结构化输出（强约束，推荐）
 
-**OpenAI（含 Ollama 等兼容端点）**：用 `response_format` 传 JSON Schema，设 `strict: true` 可保证输出 100% 符合 schema（字段、类型、必填项都被强制校验）：
+**OpenAI（含 Ollama 等兼容端点）**：用 `response_format` 传 JSON Schema，设 `strict: true`，在支持的模型上可以保证输出符合 schema（字段、类型、必填项都被强制校验）：
 
 ```python
 from openai import OpenAI
@@ -166,6 +186,8 @@ print(result)
 ```
 
 > 这比旧的「JSON mode」（`{"type": "json_object"}`）更强：JSON mode 只保证是合法 JSON，不保证字段和类型；`strict` 的 json_schema 从语法层面保证合规。
+>
+> 注意：strict 模式要求 schema 里所有字段都写进 `required`、`additionalProperties: false`，而且只有部分模型/版本支持；Ollama 等兼容端点的 `response_format` 支持程度不一，本地模型建议先实测再依赖。
 
 **Claude**：用 `output_config` 指定 JSON 格式，或用 strict tool use（`strict: true`）把输出约束成工具参数的形状。详见 <https://console.anthropic.com/docs/en/build-with-claude/structured-outputs>。
 
@@ -217,20 +239,19 @@ for chunk in stream:
 
 ### 工作流程
 
-```
-1. 你定义 tools（每个工具的名字、描述、参数 JSON Schema）
-2. 发请求，模型返回 tool_calls（要调哪些工具、参数是什么）
-3. 你的程序执行这些工具，拿到结果
-4. 把结果以 tool 角色消息发回给模型
-5. 模型基于结果生成最终回答
-（可能循环多轮，直到模型不再调用工具）
-```
+1. 你定义 tools：每个工具的名字、描述、参数 JSON Schema；
+2. 发请求，模型返回 `tool_calls`：要调哪些工具、参数是什么；
+3. 你的程序执行这些工具，拿到结果；
+4. 把结果以 `tool` 角色消息发回给模型；
+5. 模型基于结果生成最终回答。
+
+可能循环多轮，直到模型不再调用工具。
 
 ### OpenAI 示例
 
 ```python
 from openai import OpenAI
-import json, os
+import json
 
 client = OpenAI()
 
@@ -254,11 +275,11 @@ resp = client.chat.completions.create(model="gpt-4o-mini", messages=messages, to
 msg = resp.choices[0].message
 
 if msg.tool_calls:
+    messages.append(msg)  # assistant 的 tool_calls 消息只加一次
     for tc in msg.tool_calls:
         args = json.loads(tc.function.arguments)
-        # 这里执行你的真实函数
+        # 这里换成你的真实函数；参数来自模型，执行前要做类型和范围校验
         result = f"{args['city']}今天晴，25°C"  # 示例返回值
-        messages.append(msg)  # 把 assistant 的 tool_calls 消息加回
         messages.append({
             "role": "tool",
             "tool_call_id": tc.id,
@@ -272,6 +293,8 @@ if msg.tool_calls:
 - `tool_choice="auto"`（默认）：模型自己决定是否调用
 - `tool_choice="required"`：强制至少调用一个工具
 - `tool_choice={"type":"function","function":{"name":"get_weather"}}`：强制调用指定工具——用来做强约束结构化输出
+
+实际项目一定要设最大轮次（比如 5 轮）：模型可能反复调用工具停不下来。工具参数是模型生成的，执行前做类型和范围校验，别直接拼进 SQL 或 shell。
 
 ### Claude 示例
 
@@ -297,7 +320,7 @@ Claude 用 `tools` 数组（每个含 `name`、`description`、`input_schema`）
 
 **调试原则**：一次只改一个变量，先确认模型的原始返回是什么（别只看最终渲染结果）。很多「模型不听话」其实是解析或展示环节的问题。
 
-**评估**：攒一个固定测试集（10–30 条有代表性的输入 + 期望输出），每次改 Prompt 后跑一遍看通过率，避免「越改越歪」。
+**评估**：攒一个固定测试集（10–30 条有代表性的输入 + 期望输出），每次改 Prompt 后跑一遍看通过率，避免「越改越歪」。Prompt 本身也进 Git：每次改动写一句为什么改，效果变差时才知道回滚到哪一版。
 
 ---
 

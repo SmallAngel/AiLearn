@@ -41,7 +41,7 @@
 
 ### 2.Prompt工程（阶段 1）
 
-- [Prompt 工程使用手册](2.Prompt工程/使用手册.md)
+- [Prompt 工程编写手册](2.Prompt工程/Prompt工程编写手册.md)
 
 ### 3.RAG（阶段 2）
 
