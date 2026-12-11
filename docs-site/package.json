@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "description": "AiNote 文档站点（VitePress），文档源仍是 ../AiNote",
+  "packageManager": "pnpm@10.12.1",
   "scripts": {
     "link": "node scripts/link-docs.mjs",
-    "predev": "npm run link",
+    "predev": "pnpm run link",
     "dev": "vitepress dev",
-    "prebuild": "npm run link",
+    "prebuild": "pnpm run link",
     "build": "vitepress build",
-    "prepreview": "npm run link",
+    "prepreview": "pnpm run link",
     "preview": "vitepress preview"
   },
   "devDependencies": {

@@ -15,7 +15,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 
 /** 当前文件所在目录：docs-site/.vitepress */
 const HERE = path.dirname(fileURLToPath(import.meta.url))
-/** 文档源目录：docs 是指向仓库根 AiNote 的目录联接（junction），由 npm run link 创建 */
+/** 文档源目录：docs 是指向仓库根 AiNote 的目录联接（junction），由 pnpm run link 创建 */
 const NOTE_DIR = path.resolve(HERE, '../docs')
 
 interface SidebarItem {
