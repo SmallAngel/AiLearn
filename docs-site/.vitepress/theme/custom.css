@@ -1,8 +1,9 @@
 /**
  * AiNote 文档站样式覆盖
  *
- * VitePress 默认值：整体布局最宽 1440px，有右侧目录时正文最宽 688px。
- * 中文技术笔记表格和代码较多，688px 会把表格挤成多行，这里放宽正文宽度。
+ * 宽度取舍：左侧栏 300px 对齐 docs.trae.cn；右侧目录保持默认 256px，
+ * 把宽度让给正文（上限 1010px）。中文技术笔记表格和代码较多，
+ * 目录再宽会把正文挤窄，表格会重新折成多行。
  *
  * 注意：默认主题的样式是 Vue scoped 的，选择器带 [data-v-xxx] 属性，
  * 单纯写 .VPDoc.has-aside .content-container 权重不够，会被 688px 覆盖。
@@ -11,11 +12,13 @@
 :root {
   /* 整体布局上限，影响侧边栏 + 正文 + 目录的总宽度 */
   --vp-layout-max-width: 1600px;
+  /* 左侧栏宽度，参考站为 300px（默认 272px） */
+  --vp-sidebar-width: 300px;
 }
 
-/* 有右侧目录时（默认 688px） */
+/* 有右侧目录时（默认 688px），正文放宽到 1010px */
 .VPDoc.has-aside .content-container.content-container {
-  max-width: 920px;
+  max-width: 1010px;
 }
 
 /* 窄屏（<1280px）右侧目录不显示，正文占满可用宽度 */
@@ -38,28 +41,38 @@
   padding-left: 32px;
 }
 
+/* 侧边栏和页面同色后，用 1px 分隔线划出边界（参考站同款） */
+@media (min-width: 960px) {
+  html:not(.dark) .VPSidebar {
+    border-right: 1px solid var(--vp-c-divider);
+  }
+}
+
 /* ---- 明亮配色 ----
  * 取色参考 docs.trae.cn（Arco Design 中性色 + 品牌蓝）：
+ *   整页底色 #fdfdfd（侧边栏同色，只用 1px 分隔线分区，不用灰底对比）
  *   标题 / 正文 #1d2129、次要文字 #4e5969、弱化文字 #86909c
  *   品牌蓝 #165dff（hover #0e42d2）、边框 #e5e6eb、浅底 #f7f8fa / #f2f3f5
  * 只覆盖浅色模式；暗色模式在下方 html.dark 里单独定义。
  */
 :root {
-  /* 背景层级：页面 / 侧边栏与次级块 / 浮层 / 更浅的底色 */
-  --vp-c-bg: #ffffff;
+  /* 背景层级：页面 / 次级块（表头、代码块）/ 浮层 / 更浅的底色 */
+  --vp-c-bg: #fdfdfd;
   --vp-c-bg-alt: #f7f8fa;
   --vp-c-bg-elv: #ffffff;
   --vp-c-bg-soft: #f2f3f5;
+  /* 侧边栏跟页面同色，靠分隔线区分，和参考站一致 */
+  --vp-sidebar-bg-color: #fdfdfd;
 
   /* 文本层级：标题 / 正文 / 次要说明 */
   --vp-c-text-1: #1d2129;
   --vp-c-text-2: #4e5969;
   --vp-c-text-3: #86909c;
 
-  /* 边框与分隔线 */
+  /* 边框与分隔线；gutter 控制顶栏底边，留出线条避免顶栏糊在正文上 */
   --vp-c-border: #e5e6eb;
   --vp-c-divider: #e5e6eb;
-  --vp-c-gutter: #ffffff;
+  --vp-c-gutter: #e5e6eb;
 
   /* 品牌色：链接与主按钮同色，hover 加深 */
   --vp-c-brand-1: #165dff;
@@ -144,6 +157,42 @@ html:not(.dark) .vp-doc td {
 html:not(.dark) .vp-doc th {
   background-color: var(--vp-c-bg-alt);
   font-weight: 500;
+}
+
+/* 单元格内的列表（用它做多行内容时）收紧间距，避免 16px 外边距把行撑高 */
+.vp-doc td ul,
+.vp-doc td ol {
+  margin: 4px 0;
+  padding-left: 22px;
+}
+
+.vp-doc td li + li {
+  margin-top: 4px;
+}
+
+/* 单元格列表的项目符号：蓝色小圆点，和参考站一致 */
+.vp-doc td li::marker {
+  color: #337aff;
+  font-family: sans-serif;
+}
+
+/* 元数据规范表：字段列定宽，规范列略窄于示例列，两列宽度接近 */
+.vp-doc .meta-table table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.vp-doc .meta-table th:nth-child(1) {
+  width: 13%;
+}
+
+.vp-doc .meta-table th:nth-child(2) {
+  width: 42%;
+}
+
+.vp-doc .meta-table th:nth-child(3) {
+  width: 45%;
 }
 
 /* ---- 暗色配色 ----
