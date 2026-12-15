@@ -38,6 +38,115 @@
   padding-left: 32px;
 }
 
+/* ---- 明亮配色 ----
+ * 取色参考 docs.trae.cn（Arco Design 中性色 + 品牌蓝）：
+ *   标题 / 正文 #1d2129、次要文字 #4e5969、弱化文字 #86909c
+ *   品牌蓝 #165dff（hover #0e42d2）、边框 #e5e6eb、浅底 #f7f8fa / #f2f3f5
+ * 只覆盖浅色模式；暗色模式在下方 html.dark 里单独定义。
+ */
+:root {
+  /* 背景层级：页面 / 侧边栏与次级块 / 浮层 / 更浅的底色 */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f7f8fa;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f2f3f5;
+
+  /* 文本层级：标题 / 正文 / 次要说明 */
+  --vp-c-text-1: #1d2129;
+  --vp-c-text-2: #4e5969;
+  --vp-c-text-3: #86909c;
+
+  /* 边框与分隔线 */
+  --vp-c-border: #e5e6eb;
+  --vp-c-divider: #e5e6eb;
+  --vp-c-gutter: #ffffff;
+
+  /* 品牌色：链接与主按钮同色，hover 加深 */
+  --vp-c-brand-1: #165dff;
+  --vp-c-brand-2: #0e42d2;
+  --vp-c-brand-3: #165dff;
+  --vp-c-brand-soft: rgba(22, 93, 255, 0.1);
+
+  /* 行内代码与代码块：浅灰底、白底代码块靠边框区分 */
+  --vp-c-default-soft: #f2f3f5;
+  --vp-code-block-bg: #ffffff;
+  --vp-code-block-color: #1d2129;
+  --vp-code-color: #1d2129;
+  --vp-code-bg: #f2f3f5;
+  --vp-code-link-color: #165dff;
+  --vp-code-link-hover-color: #0e42d2;
+
+  /* 提示块：tip 用品牌蓝，warning 用橙、danger 用红，和 Arco 语义色一致 */
+  --vp-c-tip-1: #165dff;
+  --vp-c-tip-soft: rgba(22, 93, 255, 0.06);
+  --vp-c-warning-1: #d25f00;
+  --vp-c-warning-soft: #fff7e8;
+  --vp-c-danger-1: #cb2634;
+  --vp-c-danger-soft: #ffece8;
+}
+
+/* ---- 明亮模式的文档细节 ----
+ * 对齐 docs.trae.cn 的排版：标题加粗、h2 不画分割线、链接不带下划线、
+ * 表格全边框且无斑马纹、行内代码与代码块带 1px 边框。
+ * 暗色主题已单独定制，这里用 html:not(.dark) 限定，不影响暗色观感。
+ */
+html:not(.dark) .vp-doc h1,
+html:not(.dark) .vp-doc h2,
+html:not(.dark) .vp-doc h3,
+html:not(.dark) .vp-doc h4 {
+  font-weight: 700;
+}
+
+html:not(.dark) .vp-doc h1 {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+html:not(.dark) .vp-doc h2 {
+  margin: 40px 0 12px;
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* h2 去掉了 padding-top，锚点图标要跟着上移，否则会悬在标题上方 */
+html:not(.dark) .vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+html:not(.dark) .vp-doc a {
+  text-decoration: none;
+}
+
+html:not(.dark) .vp-doc :not(pre) > code {
+  border: 1px solid var(--vp-c-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--vp-c-text-1);
+}
+
+html:not(.dark) .vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
+}
+
+/* 表格：全边框 + 表头浅灰底，取消暗色才用的斑马纹 */
+html:not(.dark) .vp-doc tr,
+html:not(.dark) .vp-doc tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+html:not(.dark) .vp-doc th,
+html:not(.dark) .vp-doc td {
+  border: 1px solid var(--vp-c-border);
+  padding: 8px 12px;
+  color: var(--vp-c-text-1);
+}
+
+html:not(.dark) .vp-doc th {
+  background-color: var(--vp-c-bg-alt);
+  font-weight: 500;
+}
+
 /* ---- 暗色配色 ----
  * 取色参考 WebGL/doc/viewer.css 的暗色 token：
  *   背景 #0c1220 / 正文 #aeb9cc / 标题 #c5d0e0
