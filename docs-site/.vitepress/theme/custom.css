@@ -67,9 +67,8 @@
   --vp-c-brand-3: #165dff;
   --vp-c-brand-soft: rgba(22, 93, 255, 0.1);
 
-  /* 行内代码与代码块：浅灰底、白底代码块靠边框区分 */
+  /* 行内代码用浅灰底；代码块背景保持默认（--vp-c-bg-alt），只调文字色 */
   --vp-c-default-soft: #f2f3f5;
-  --vp-code-block-bg: #ffffff;
   --vp-code-block-color: #1d2129;
   --vp-code-color: #1d2129;
   --vp-code-bg: #f2f3f5;
