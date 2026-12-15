@@ -17,7 +17,7 @@
 | `1.基础` | 核心概念、行业认知、产品分类 | 阶段 0 |
 | `2.Prompt工程` | Prompt 结构、流式输出、结构化输出、工具调用 | 阶段 1 |
 | `3.RAG` | 解析分块、Embedding、检索重排、评估 | 阶段 2 |
-| `4.Skill编写` | Trae Skill 开发手册与脚手架 | 全程 |
+| `4.Skill编写` | Skill 四篇：目录骨架、开发手册、工程模板、npx skills | 全程 |
 | `5.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
 | `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
 | `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/` | 全程 |
@@ -93,9 +93,10 @@ _待补充_
 
 ### 4.Skill编写（全程）
 
-- [Skill 开发手册](4.Skill编写/Skill%20开发手册.md)
-- [Trae SKILL 编写手册](4.Skill编写/Trae%20SKILL%20编写手册.md)
-- [npx skills 使用手册](4.Skill编写/npx%20使用手册.md)
+- [1. Skill 开发手册](4.Skill编写/1.Skill%20开发手册.md)
+- [2. Skill 工程模板](4.Skill编写/2.Skill%20工程模板.md)
+- [3. Trae SKILL 编写手册](4.Skill编写/3.Trae%20SKILL%20编写手册.md)
+- [4. npx skills 使用手册](4.Skill编写/4.npx%20skills%20使用手册.md)
 
 ### OpenAI（阶段 1 起）
 
