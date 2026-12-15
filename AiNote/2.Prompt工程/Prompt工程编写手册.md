@@ -302,7 +302,7 @@ Claude 用 `tools` 数组（每个含 `name`、`description`、`input_schema`）
 
 ### 与 MCP 的关系
 
-自己写函数调用是「手动接工具」。当工具多了、要跨客户端复用时，用 [MCP](../5.Agent与Workflow/MCP/MCP是什么.md) 更合适——它是标准化的工具接入协议，工具一次实现，所有支持 MCP 的客户端都能用。详见 [MCP 快速上手](../5.Agent与Workflow/MCP/快速上手.md) 和 [MCP 服务端开发](../5.Agent与Workflow/MCP/服务端开发.md)。
+自己写函数调用是「手动接工具」。当工具多了、要跨客户端复用时，用 [MCP](../5.Agent与Workflow/MCP/1.MCP是什么.md) 更合适——它是标准化的工具接入协议，工具一次实现，所有支持 MCP 的客户端都能用。详见 [MCP 快速上手](../5.Agent与Workflow/MCP/2.快速上手.md) 和 [MCP 服务端开发](../5.Agent与Workflow/MCP/3.服务端开发.md)。
 
 ---
 
@@ -341,4 +341,4 @@ Claude 用 `tools` 数组（每个含 `name`、`description`、`input_schema`）
 - Claude Prompting 最佳实践：<https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices>
 - Claude Structured Outputs：<https://console.anthropic.com/docs/en/build-with-claude/structured-outputs>
 - 本地模型调用：[Ollama 使用手册](../7.工具与安装/ollama/使用手册.md)
-- 标准化工具接入：[MCP 是什么](../5.Agent与Workflow/MCP/MCP是什么.md)
+- 标准化工具接入：[MCP 是什么](../5.Agent与Workflow/MCP/1.MCP是什么.md)

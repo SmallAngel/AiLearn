@@ -55,9 +55,9 @@
 
 **MCP/**
 
-- [MCP 是什么](5.Agent与Workflow/MCP/MCP是什么.md)
-- [MCP 快速上手](5.Agent与Workflow/MCP/快速上手.md)
-- [MCP 服务端开发（Python）](5.Agent与Workflow/MCP/服务端开发.md)
+- [MCP 是什么](5.Agent与Workflow/MCP/1.MCP是什么.md)
+- [MCP 快速上手](5.Agent与Workflow/MCP/2.快速上手.md)
+- [MCP 服务端开发（Python）](5.Agent与Workflow/MCP/3.服务端开发.md)
 
 ### 6.工程化部署（阶段 4）
 
