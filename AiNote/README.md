@@ -70,6 +70,11 @@ _待补充_
 - [Ollama 安装](7.工具与安装/ollama/安装.md)
 - [Ollama 使用手册](7.工具与安装/ollama/使用手册.md)
 
+**vLLM/**
+
+- [vLLM 安装](7.工具与安装/vLLM/安装.md)
+- [vLLM 使用手册](7.工具与安装/vLLM/使用手册.md)
+
 **pgvector/**
 
 - [pgvector 安装](7.工具与安装/pgvector/安装.md)
@@ -80,6 +85,7 @@ _待补充_
 
 - 总索引：[Python 环境与依赖管理](python/Python-setup.md)
 - 语言语法手册：[Python 使用手册](python/使用手册.md)
+- 选型参考：[Conda / pip / uv 包管理工具比较](python/包管理工具/包管理工具比较.md)
 
 - 包管理工具：[Conda 安装](python/包管理工具/Conda/安装.md) / [Conda 使用手册](python/包管理工具/Conda/使用手册.md) / [pip 安装](python/包管理工具/pip/安装.md) / [pip 使用手册](python/包管理工具/pip/使用手册.md) / [uv 安装](python/包管理工具/uv/安装.md) / [uv 使用手册](python/包管理工具/uv/使用手册.md)
 - 常用包：[GeoPandas](python/常用包/geopandas.md)
