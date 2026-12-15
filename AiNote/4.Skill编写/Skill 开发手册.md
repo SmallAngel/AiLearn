@@ -2,7 +2,7 @@
 
 **一句话**：Skill 是给 Agent 的「操作说明书」——一个目录加一份 `SKILL.md`，平时不占上下文，只有当 `description` 和用户请求语意匹配时才被加载。
 
-**定位**：完整目录骨架（含全部可选子目录和模板）见 [Trae CN 完整版 Skill 脚手架](Trae%20CN%20完整版%20Skill%20脚手架（含全部可选子目录）.md)。本文讲**怎么开发、怎么写出能触发的 skill、哪些地方容易翻车**，不重复贴脚手架。
+**定位**：完整目录骨架（含全部可选子目录和模板）见 [Trae SKILL 编写手册](Trae%20SKILL%20编写手册.md)。本文讲**怎么开发、怎么写出能触发的 skill、哪些地方容易翻车**，不重复贴脚手架。
 
 ---
 
@@ -87,5 +87,5 @@ description: 编写与修订 AiNote 技术笔记。在用户要求新增、编�
 
 ## 参考
 
-- [Trae CN 完整版 Skill 脚手架（含全部可选子目录）](Trae%20CN%20完整版%20Skill%20脚手架（含全部可选子目录）.md)：完整目录结构与 SKILL.md 模板
+- [Trae SKILL 编写手册](Trae%20SKILL%20编写手册.md)：完整目录结构与 SKILL.md 模板
 - 本仓库实例：`.trae/skills/editor-ainote/`、`.trae/skills/update-docs/`

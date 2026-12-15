@@ -94,7 +94,8 @@ _待补充_
 ### 4.Skill编写（全程）
 
 - [Skill 开发手册](4.Skill编写/Skill%20开发手册.md)
-- [Trae CN 完整版 Skill 脚手架（含全部可选子目录）](4.Skill编写/Trae%20CN%20完整版%20Skill%20脚手架（含全部可选子目录）.md)
+- [Trae SKILL 编写手册](4.Skill编写/Trae%20SKILL%20编写手册.md)
+- [npx skills 使用手册](4.Skill编写/npx%20使用手册.md)
 
 ### OpenAI（阶段 1 起）
 
