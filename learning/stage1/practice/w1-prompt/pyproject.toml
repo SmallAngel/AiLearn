@@ -2,7 +2,7 @@
 name = "week1-prompt"
 version = "0.1.0"
 description = "Add your description here"
-readme = "README.md"
+# readme = "README.md"
 authors = [
     { name = "魏青峰", email = "your@email.com" }
 ]
