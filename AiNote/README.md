@@ -22,7 +22,7 @@
 | `6.MCP` | MCP 协议、快速上手、服务端/客户端开发、工程实践与安全、应用场景与架构 | 阶段 3 |
 | `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
 | `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`vLLM/`、`pgvector/`、`chromDB/` | 全程 |
-| `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）；AI 学习的配套语言笔记 | 全程 |
+| `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）、新手语法入门与开发规范 | 全程 |
 | `OpenAI` | OpenAI SDK 与兼容端点接口文档（参数以 Python 为主，示例支持 Python / TypeScript / Rust 切换） | 阶段 1 起 |
 
 ### 图片资源
@@ -117,13 +117,15 @@ _待补充_
 
 ### python（全程）
 
-- 总索引：[Python 环境与依赖管理](python/Python-setup.md)
-- 语言语法手册：[Python 使用手册](python/使用手册.md)
+- 总索引：[Python 环境、依赖与学习索引](python/Python-setup.md)
 - 选型参考：[Conda / pip / uv 包管理工具比较](python/包管理工具/包管理工具比较.md)
 
 - 包管理工具：[Conda 安装](python/包管理工具/Conda/安装.md) / [Conda 使用手册](python/包管理工具/Conda/使用手册.md) / [pip 安装](python/包管理工具/pip/安装.md) / [pip 使用手册](python/包管理工具/pip/使用手册.md) / [uv 安装](python/包管理工具/uv/安装.md) / [uv 使用手册](python/包管理工具/uv/使用手册.md)
 - 常用包：[GeoPandas](python/常用包/geopandas.md)
 - 功能模块：[批量读取 shp 文件](python/功能模块/批量读取shp文件.md)
+- 新手语法与开发规范：
+  - 入门语法：[1. 基础语法、变量与运算符](python/开发规范/1.基础语法、变量与运算符.md) / [2. 数据类型与内置方法](python/开发规范/2.数据类型与内置方法.md) / [3. 流程控制与推导式](python/开发规范/3.流程控制与推导式.md) / [4. 函数、模块与包](python/开发规范/4.函数、模块与包.md) / [5. 类与面向对象](python/开发规范/5.类与面向对象.md) / [6. 异常处理与日志](python/开发规范/6.异常处理与日志.md) / [7. 文件、JSON 与常用标准库](python/开发规范/7.文件、JSON%20与常用标准库.md)
+  - 工程规范：[8. 编码风格（PEP 8）](python/开发规范/8.编码风格规范（PEP%208）.md) / [9. 命名与文档字符串](python/开发规范/9.命名与文档字符串规范.md) / [10. 类型注解](python/开发规范/10.类型注解规范.md) / [11. 项目结构与模块组织](python/开发规范/11.项目结构与模块组织规范.md) / [12. 测试与质量保障](python/开发规范/12.测试与质量保障规范.md) / [13. 依赖管理与打包](python/开发规范/13.依赖管理与打包规范.md) / [14. 安全编码](python/开发规范/14.安全编码规范.md)
 
 ### OpenAI（阶段 1 起）
 
