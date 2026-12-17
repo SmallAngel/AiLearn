@@ -1,6 +1,6 @@
 # AiNote · 学习笔记索引
 
-本目录只放 LLM 应用 / Agent 开发这条学习路线的笔记。目录编号与学习计划阶段对应，方便对照。
+本目录整理 AI 相关技术文档：概念、原理、工具手册、工程实践与踩坑。目录编号大致对应学习阶段，方便对照；文档面向通用开发者，不绑定个人学习进度。
 
 ## 用途约定（目录规则）
 
@@ -18,12 +18,12 @@
 | `2.Prompt工程` | Prompt 结构、流式输出、结构化输出、工具调用 | 阶段 1 |
 | `3.RAG` | 解析分块、Embedding、检索重排、评估 | 阶段 2 |
 | `4.Skill编写` | Skill 四篇：目录骨架、开发手册、工程模板、npx skills | 全程 |
-| `5.Agent` | Agent 工程开发、框架选型、Workflow 编排、记忆与评测 | 阶段 3 |
+| `5.Agent` | Agent 概念、工程开发、框架与协议选型、工具/MCP、记忆与上下文、安全护栏、评测与观测、多 Agent 编排、Workflow | 阶段 3 |
 | `6.MCP` | MCP 协议、快速上手、服务端/客户端开发、工程实践与安全、应用场景与架构 | 阶段 3 |
 | `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
-| `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/`、`chromDB/` | 全程 |
+| `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`vLLM/`、`pgvector/`、`chromDB/` | 全程 |
 | `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）；AI 学习的配套语言笔记 | 全程 |
-| `OpenAI` | OpenAI Python SDK 与兼容端点接口文档 | 阶段 1 起 |
+| `OpenAI` | OpenAI SDK 与兼容端点接口文档（参数以 Python 为主，示例支持 Python / TypeScript / Rust 切换） | 阶段 1 起 |
 
 ### 图片资源
 
@@ -53,10 +53,23 @@
 - [检索与重排](3.RAG/4.检索与重排.md)
 - [RAG 评估](3.RAG/5.RAG评估.md)
 
+### 4.Skill编写（全程）
+
+- [1. Skill 开发手册](4.Skill编写/1.Skill%20开发手册.md)
+- [2. Skill 工程模板](4.Skill编写/2.Skill%20工程模板.md)
+- [3. Trae SKILL 编写手册](4.Skill编写/3.Trae%20SKILL%20编写手册.md)
+- [4. npx skills 使用手册](4.Skill编写/4.npx%20skills%20使用手册.md)
+
 ### 5.Agent（阶段 3）
 
-- [Agent 工程开发手册](5.Agent/1.Agent工程开发手册.md)
-- [Agent 框架与协议选型](5.Agent/2.Agent框架与协议选型.md)
+- [1. Agent 是什么](5.Agent/1.Agent是什么.md)
+- [2. Agent 工程开发手册](5.Agent/2.Agent工程开发手册.md)
+- [3. Agent 框架与协议选型](5.Agent/3.Agent框架与协议选型.md)
+- [4. Agent 工具与 MCP 集成](5.Agent/4.Agent工具与MCP集成.md)
+- [5. Agent 记忆与上下文工程](5.Agent/5.Agent记忆与上下文工程.md)
+- [6. Agent 安全与护栏](5.Agent/6.Agent安全与护栏.md)
+- [7. Agent 评测与可观测性](5.Agent/7.Agent评测与可观测性.md)
+- [8. 多 Agent 协作与编排](5.Agent/8.多Agent协作与编排.md)
 - [Workflow 工程开发手册](5.Agent/Workflow/1.Workflow工程开发手册.md)
 
 ### 6.MCP
@@ -112,13 +125,6 @@ _待补充_
 - 常用包：[GeoPandas](python/常用包/geopandas.md)
 - 功能模块：[批量读取 shp 文件](python/功能模块/批量读取shp文件.md)
 
-### 4.Skill编写（全程）
-
-- [1. Skill 开发手册](4.Skill编写/1.Skill%20开发手册.md)
-- [2. Skill 工程模板](4.Skill编写/2.Skill%20工程模板.md)
-- [3. Trae SKILL 编写手册](4.Skill编写/3.Trae%20SKILL%20编写手册.md)
-- [4. npx skills 使用手册](4.Skill编写/4.npx%20skills%20使用手册.md)
-
 ### OpenAI（阶段 1 起）
 
 - 总索引：[OpenAI 手册](OpenAI/1.OpenAI手册.md)
@@ -132,8 +138,8 @@ _待补充_
 ## 命名约定
 
 - 概念笔记：`概念名.md`，例如 `Token与上下文窗口.md`
-- 实践记录：`场景-问题.md`，例如 `RAG-检索召回低.md`
-- 周复盘：`2026-W49.md`，按 ISO 周编号
+- 系列专题：`序号.标题.md`（如 `1.MCP是什么.md`），新增追加在末尾，不重排旧编号
+- 工具手册：`安装.md`、`使用手册.md`；按官网章节组织的专题用中文目录名并保留关键英文术语
 - 文件名用中文，**不加日期前缀**；日期写在笔记内部，靠 git 记录版本
 
 ## 笔记模板
@@ -142,13 +148,15 @@ _待补充_
 
 - **一句话**：这个概念解决什么问题
 - **关键点**：3–5 条，能直接用的
-- **代码/示例**：可运行的最小片段
+- **代码/示例**：可运行的最小片段；多语言用 `::: code-group` 切换（Python / Java / TypeScript 等），示例嵌在原文档
 - **我的理解**：用自己的话复述，写不出来说明还没懂
 - **疑问**：待查清单
 
 ## 写作原则
 
 1. 一篇笔记只讲一件事，超过 500 行就拆分
-2. 只记「能马上用的三条」，不抄文档原文
-3. 踩坑记录必须写清：现象 → 原因 → 解法 → 如何避免
-4. 每周复盘回答三个问题：学会了什么、卡在哪、下周补什么
+2. 同一主题只保留一处完整说明，其他位置用相对路径链接指向唯一出处，不复制内容
+3. 代码块补齐必要的 import / 变量，关键行写注释；命令与 API 先核对官方文档或 `--help`
+4. 踩坑记录必须写清：现象 → 原因 → 解法 → 如何避免
+5. 新增或重命名文档后同步更新本 README 索引，并在 `docs-site` 执行 `pnpm build` 验证；不自动 git 提交
+6. `OpenAI/` 文档独立成册，不引用站内其他文档；`chromDB/` 按官网章节结构与内容组织
