@@ -20,7 +20,7 @@
 | `4.Skill编写` | Skill 四篇：目录骨架、开发手册、工程模板、npx skills | 全程 |
 | `5.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
 | `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
-| `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/` | 全程 |
+| `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/`、`chromDB/` | 全程 |
 | `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）；AI 学习的配套语言笔记 | 全程 |
 | `OpenAI` | OpenAI Python SDK 与兼容端点接口文档 | 阶段 1 起 |
 
@@ -81,6 +81,15 @@ _待补充_
 - [pgvector 安装](7.工具与安装/pgvector/安装.md)
 - [pgvector 使用手册](7.工具与安装/pgvector/使用手册.md)
 - （另有 `pgvector安装.md` 为早期草稿，内容已并入 `安装.md`）
+
+**chromDB/**（按官方文档章节组织，代码块支持 Python / TypeScript / Rust 切换）
+
+- Overview：[Introduction](7.工具与安装/chromDB/1.Overview/1.Introduction.md) / [Getting Started](7.工具与安装/chromDB/1.Overview/2.Getting%20Started.md)
+- Run Chroma：[Chroma Clients](7.工具与安装/chromDB/2.Run%20Chroma/1.Chroma%20Clients.md) / [Client-Server Mode](7.工具与安装/chromDB/2.Run%20Chroma/2.Client-Server%20Mode.md)
+- Collections：[Manage Collections](7.工具与安装/chromDB/3.Collections/1.Manage%20Collections.md) / [Add Data](7.工具与安装/chromDB/3.Collections/2.Add%20Data.md) / [Update Data](7.工具与安装/chromDB/3.Collections/3.Update%20Data.md) / [Conditional Transactions](7.工具与安装/chromDB/3.Collections/4.Conditional%20Transactions.md) / [Delete Data](7.工具与安装/chromDB/3.Collections/5.Delete%20Data.md) / [Configure Collections](7.工具与安装/chromDB/3.Collections/6.Configure%20Collections.md)
+- Querying Collections：[Query and Get](7.工具与安装/chromDB/4.Querying%20Collections/1.Query%20and%20Get.md) / [Metadata Filtering](7.工具与安装/chromDB/4.Querying%20Collections/2.Metadata%20Filtering.md) / [Full Text Search](7.工具与安装/chromDB/4.Querying%20Collections/3.Full%20Text%20Search.md)
+- Embeddings：[Embedding Functions](7.工具与安装/chromDB/5.Embeddings/1.Embedding%20Functions.md) / [Multimodal Embeddings](7.工具与安装/chromDB/5.Embeddings/2.Multimodal%20Embeddings.md)
+- CLI：[Installing the CLI](7.工具与安装/chromDB/6.CLI/1.Installing%20the%20CLI.md) / [Run a Chroma Server](7.工具与安装/chromDB/6.CLI/2.Run%20a%20Chroma%20Server.md) / [Browse Collections](7.工具与安装/chromDB/6.CLI/3.Data%20Management/1.Browse%20Collections.md) / [Copy Collections](7.工具与安装/chromDB/6.CLI/3.Data%20Management/2.Copy%20Collections.md) / [DB Management](7.工具与安装/chromDB/6.CLI/3.Data%20Management/3.DB%20Management.md) / [Vacuum](7.工具与安装/chromDB/6.CLI/3.Data%20Management/4.Vacuum.md) / [Repair HNSW Configuration](7.工具与安装/chromDB/6.CLI/3.Data%20Management/5.Repair%20HNSW%20Configuration.md) / [Login](7.工具与安装/chromDB/6.CLI/4.Cloud/1.Login.md) / [Profile Management](7.工具与安装/chromDB/6.CLI/4.Cloud/2.Profile%20Management.md) / [Sample Apps](7.工具与安装/chromDB/6.CLI/5.Other/1.Sample%20Apps.md) / [Update](7.工具与安装/chromDB/6.CLI/5.Other/2.Update.md)
 
 ### python（全程）
 
