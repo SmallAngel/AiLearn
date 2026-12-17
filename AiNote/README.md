@@ -90,6 +90,9 @@ _待补充_
 - 查询集合：[查询与获取](7.工具与安装/chromDB/4.查询集合/1.查询与获取.md) / [元数据过滤](7.工具与安装/chromDB/4.查询集合/2.元数据过滤.md) / [全文搜索](7.工具与安装/chromDB/4.查询集合/3.全文搜索.md)
 - 向量化：[Embedding 函数](7.工具与安装/chromDB/5.向量化/1.Embedding函数.md) / [多模态 Embedding](7.工具与安装/chromDB/5.向量化/2.多模态Embedding.md)
 - 命令行工具：[安装 CLI](7.工具与安装/chromDB/6.命令行工具/1.安装CLI.md) / [运行 Chroma 服务](7.工具与安装/chromDB/6.命令行工具/2.运行Chroma服务.md) / [浏览集合](7.工具与安装/chromDB/6.命令行工具/3.数据管理/1.浏览集合.md) / [复制集合](7.工具与安装/chromDB/6.命令行工具/3.数据管理/2.复制集合.md) / [数据库管理](7.工具与安装/chromDB/6.命令行工具/3.数据管理/3.数据库管理.md) / [清理压缩](7.工具与安装/chromDB/6.命令行工具/3.数据管理/4.清理压缩.md) / [修复 HNSW 配置](7.工具与安装/chromDB/6.命令行工具/3.数据管理/5.修复HNSW配置.md) / [登录](7.工具与安装/chromDB/6.命令行工具/4.云端/1.登录.md) / [配置管理](7.工具与安装/chromDB/6.命令行工具/4.云端/2.配置管理.md) / [示例应用](7.工具与安装/chromDB/6.命令行工具/5.其他/1.示例应用.md) / [更新](7.工具与安装/chromDB/6.命令行工具/5.其他/2.更新.md)
+- Reference · 自托管：[服务端配置](7.工具与安装/chromDB/7.Reference/1.自托管Chroma/1.服务端配置.md)
+- Reference · Python SDK：[客户端](7.工具与安装/chromDB/7.Reference/2.SDKs/1.Python/1.客户端.md) / [集合](7.工具与安装/chromDB/7.Reference/2.SDKs/1.Python/2.集合.md) / [Embedding 函数](7.工具与安装/chromDB/7.Reference/2.SDKs/1.Python/3.Embedding函数.md) / [搜索](7.工具与安装/chromDB/7.Reference/2.SDKs/1.Python/4.搜索.md) / [数据结构](7.工具与安装/chromDB/7.Reference/2.SDKs/1.Python/5.数据结构（Schema）.md) / [Where 过滤](7.工具与安装/chromDB/7.Reference/2.SDKs/1.Python/6.Where过滤.md)
+- Reference · TypeScript SDK：[客户端](7.工具与安装/chromDB/7.Reference/2.SDKs/2.TypeScript/1.客户端.md) / [集合](7.工具与安装/chromDB/7.Reference/2.SDKs/2.TypeScript/2.集合.md) / [Embedding 函数](7.工具与安装/chromDB/7.Reference/2.SDKs/2.TypeScript/3.Embedding函数.md) / [搜索](7.工具与安装/chromDB/7.Reference/2.SDKs/2.TypeScript/4.搜索.md) / [数据结构](7.工具与安装/chromDB/7.Reference/2.SDKs/2.TypeScript/5.数据结构（Schema）.md) / [Where 过滤](7.工具与安装/chromDB/7.Reference/2.SDKs/2.TypeScript/6.Where过滤.md)
 
 ### python（全程）
 
