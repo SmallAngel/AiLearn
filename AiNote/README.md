@@ -84,12 +84,12 @@ _待补充_
 
 **chromDB/**（按官方文档章节组织，代码块支持 Python / TypeScript / Rust 切换）
 
-- Overview：[Introduction](7.工具与安装/chromDB/1.Overview/1.Introduction.md) / [Getting Started](7.工具与安装/chromDB/1.Overview/2.Getting%20Started.md)
-- Run Chroma：[Chroma Clients](7.工具与安装/chromDB/2.Run%20Chroma/1.Chroma%20Clients.md) / [Client-Server Mode](7.工具与安装/chromDB/2.Run%20Chroma/2.Client-Server%20Mode.md)
-- Collections：[Manage Collections](7.工具与安装/chromDB/3.Collections/1.Manage%20Collections.md) / [Add Data](7.工具与安装/chromDB/3.Collections/2.Add%20Data.md) / [Update Data](7.工具与安装/chromDB/3.Collections/3.Update%20Data.md) / [Conditional Transactions](7.工具与安装/chromDB/3.Collections/4.Conditional%20Transactions.md) / [Delete Data](7.工具与安装/chromDB/3.Collections/5.Delete%20Data.md) / [Configure Collections](7.工具与安装/chromDB/3.Collections/6.Configure%20Collections.md)
-- Querying Collections：[Query and Get](7.工具与安装/chromDB/4.Querying%20Collections/1.Query%20and%20Get.md) / [Metadata Filtering](7.工具与安装/chromDB/4.Querying%20Collections/2.Metadata%20Filtering.md) / [Full Text Search](7.工具与安装/chromDB/4.Querying%20Collections/3.Full%20Text%20Search.md)
-- Embeddings：[Embedding Functions](7.工具与安装/chromDB/5.Embeddings/1.Embedding%20Functions.md) / [Multimodal Embeddings](7.工具与安装/chromDB/5.Embeddings/2.Multimodal%20Embeddings.md)
-- CLI：[Installing the CLI](7.工具与安装/chromDB/6.CLI/1.Installing%20the%20CLI.md) / [Run a Chroma Server](7.工具与安装/chromDB/6.CLI/2.Run%20a%20Chroma%20Server.md) / [Browse Collections](7.工具与安装/chromDB/6.CLI/3.Data%20Management/1.Browse%20Collections.md) / [Copy Collections](7.工具与安装/chromDB/6.CLI/3.Data%20Management/2.Copy%20Collections.md) / [DB Management](7.工具与安装/chromDB/6.CLI/3.Data%20Management/3.DB%20Management.md) / [Vacuum](7.工具与安装/chromDB/6.CLI/3.Data%20Management/4.Vacuum.md) / [Repair HNSW Configuration](7.工具与安装/chromDB/6.CLI/3.Data%20Management/5.Repair%20HNSW%20Configuration.md) / [Login](7.工具与安装/chromDB/6.CLI/4.Cloud/1.Login.md) / [Profile Management](7.工具与安装/chromDB/6.CLI/4.Cloud/2.Profile%20Management.md) / [Sample Apps](7.工具与安装/chromDB/6.CLI/5.Other/1.Sample%20Apps.md) / [Update](7.工具与安装/chromDB/6.CLI/5.Other/2.Update.md)
+- 概览：[简介](7.工具与安装/chromDB/1.概览/1.简介.md) / [快速开始](7.工具与安装/chromDB/1.概览/2.快速开始.md)
+- 运行 Chroma：[Chroma 客户端](7.工具与安装/chromDB/2.运行Chroma/1.Chroma客户端.md) / [客户端-服务端模式](7.工具与安装/chromDB/2.运行Chroma/2.客户端-服务端模式.md)
+- 集合：[集合管理（collection）](7.工具与安装/chromDB/3.集合/1.集合管理（collection）.md) / [添加数据](7.工具与安装/chromDB/3.集合/2.添加数据.md) / [更新数据](7.工具与安装/chromDB/3.集合/3.更新数据.md) / [条件事务](7.工具与安装/chromDB/3.集合/4.条件事务.md) / [删除数据](7.工具与安装/chromDB/3.集合/5.删除数据.md) / [配置集合](7.工具与安装/chromDB/3.集合/6.配置集合.md)
+- 查询集合：[查询与获取](7.工具与安装/chromDB/4.查询集合/1.查询与获取.md) / [元数据过滤](7.工具与安装/chromDB/4.查询集合/2.元数据过滤.md) / [全文搜索](7.工具与安装/chromDB/4.查询集合/3.全文搜索.md)
+- 向量化：[Embedding 函数](7.工具与安装/chromDB/5.向量化/1.Embedding函数.md) / [多模态 Embedding](7.工具与安装/chromDB/5.向量化/2.多模态Embedding.md)
+- 命令行工具：[安装 CLI](7.工具与安装/chromDB/6.命令行工具/1.安装CLI.md) / [运行 Chroma 服务](7.工具与安装/chromDB/6.命令行工具/2.运行Chroma服务.md) / [浏览集合](7.工具与安装/chromDB/6.命令行工具/3.数据管理/1.浏览集合.md) / [复制集合](7.工具与安装/chromDB/6.命令行工具/3.数据管理/2.复制集合.md) / [数据库管理](7.工具与安装/chromDB/6.命令行工具/3.数据管理/3.数据库管理.md) / [清理压缩](7.工具与安装/chromDB/6.命令行工具/3.数据管理/4.清理压缩.md) / [修复 HNSW 配置](7.工具与安装/chromDB/6.命令行工具/3.数据管理/5.修复HNSW配置.md) / [登录](7.工具与安装/chromDB/6.命令行工具/4.云端/1.登录.md) / [配置管理](7.工具与安装/chromDB/6.命令行工具/4.云端/2.配置管理.md) / [示例应用](7.工具与安装/chromDB/6.命令行工具/5.其他/1.示例应用.md) / [更新](7.工具与安装/chromDB/6.命令行工具/5.其他/2.更新.md)
 
 ### python（全程）
 
