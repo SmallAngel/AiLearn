@@ -18,7 +18,8 @@
 | `2.Prompt工程` | Prompt 结构、流式输出、结构化输出、工具调用 | 阶段 1 |
 | `3.RAG` | 解析分块、Embedding、检索重排、评估 | 阶段 2 |
 | `4.Skill编写` | Skill 四篇：目录骨架、开发手册、工程模板、npx skills | 全程 |
-| `5.Agent与Workflow` | Workflow 编排、ReAct、MCP（见 `MCP/` 子目录）、记忆 | 阶段 3 |
+| `5.Agent` | Agent 工程开发、框架选型、Workflow 编排、记忆与评测 | 阶段 3 |
+| `6.MCP` | MCP 协议、快速上手、服务端开发 | 阶段 3 |
 | `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
 | `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`pgvector/`、`chromDB/` | 全程 |
 | `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）；AI 学习的配套语言笔记 | 全程 |
@@ -52,13 +53,17 @@
 - [检索与重排](3.RAG/4.检索与重排.md)
 - [RAG 评估](3.RAG/5.RAG评估.md)
 
-### 5.Agent与Workflow（阶段 3）
+### 5.Agent（阶段 3）
 
-**MCP/**
+- [Agent 工程开发手册](5.Agent/1.Agent工程开发手册.md)
+- [Agent 框架与协议选型](5.Agent/2.Agent框架与协议选型.md)
+- [Workflow 工程开发手册](5.Agent/Workflow/1.Workflow工程开发手册.md)
 
-- [MCP 是什么](5.Agent与Workflow/MCP/1.MCP是什么.md)
-- [MCP 快速上手](5.Agent与Workflow/MCP/2.快速上手.md)
-- [MCP 服务端开发（Python）](5.Agent与Workflow/MCP/3.服务端开发.md)
+### 6.MCP
+
+- [MCP 是什么](6.MCP/1.MCP是什么.md)
+- [MCP 快速上手](6.MCP/2.快速上手.md)
+- [MCP 服务端开发（Python）](6.MCP/3.服务端开发.md)
 
 ### 6.工程化部署（阶段 4）
 
