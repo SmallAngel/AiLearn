@@ -39,7 +39,9 @@
 | `top_p` | 只在累积概率前 p 的候选里采样 | 默认 1；和 temperature 一般只调一个 |
 | `max_tokens` | 单次回复的最大输出长度 | 先设 200–1000，它也是单次成本的硬上限 |
 
-```python
+::: code-group
+
+```python [Python]
 import os
 
 from openai import OpenAI
@@ -59,6 +61,27 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
+```typescript [TypeScript]
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY!,   // 对应厂商的 Key，DeepSeek 也填这里
+  baseURL: process.env.OPENAI_BASE_URL,  // DeepSeek 填 https://api.deepseek.com
+});
+
+// 同一个问题，把 temperature 改成 1 再跑几次，对比输出的发散程度
+const response = await client.chat.completions.create({
+  model: 'deepseek-chat',
+  messages: [{ role: 'user', content: '给一家咖啡店起个名字' }],
+  temperature: 0,   // 0 最确定，1 最发散
+  max_tokens: 50,   // 限制输出长度，也就限住了成本
+});
+
+console.log(response.choices[0].message.content);   // 打印模型回复
+```
+
+:::
+
 ---
 
 ## 2. 消息结构
@@ -69,7 +92,9 @@ print(response.choices[0].message.content)
 - `user`：用户输入
 - `assistant`：模型之前的回复
 
-```python
+::: code-group
+
+```python [Python]
 # 多轮对话的真实形态：历史整包再发一次
 messages = [
     {"role": "system", "content": "你是一个简洁的中文助手。"},
@@ -78,6 +103,23 @@ messages = [
     {"role": "user", "content": "我叫什么？"},
 ]
 ```
+
+```typescript [TypeScript]
+type ChatMessage = {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+};
+
+// 多轮对话的真实形态：历史整包再发一次
+const messages: ChatMessage[] = [
+  { role: 'system', content: '你是一个简洁的中文助手。' },
+  { role: 'user', content: '我叫小林，在做 AI 应用开发。' },
+  { role: 'assistant', content: '好的，我记住了。' },
+  { role: 'user', content: '我叫什么？' },
+];
+```
+
+:::
 
 模型本身没有记忆：它之所以"记得"上一轮，是因为你把之前的 user / assistant 消息又发了一遍。理解这一点，后面所有"会话记忆"方案都只是在这份数组上做增删。
 
@@ -115,7 +157,9 @@ curl.exe https://api.deepseek.com/chat/completions -H "Content-Type: application
 
 ### SDK：同一件事的短写法
 
-```python
+::: code-group
+
+```python [Python]
 import os
 
 from openai import OpenAI
@@ -138,11 +182,36 @@ print(response.usage.prompt_tokens)                        # 输入 token
 print(response.usage.completion_tokens)                    # 输出 token
 ```
 
+```typescript [TypeScript]
+import OpenAI from 'openai';
+
+// OpenAI 兼容端点：换 baseURL、模型名和环境变量，就是换厂商
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY!,   // DeepSeek 的 Key 也填在这里
+  baseURL: process.env.OPENAI_BASE_URL,  // DeepSeek 填 https://api.deepseek.com
+});
+
+const response = await client.chat.completions.create({
+  model: 'deepseek-chat',
+  messages: [{ role: 'user', content: '用一句话解释 token' }],
+  temperature: 0.7,   // 控制随机性：0 更确定，1 更随机
+  max_tokens: 200,    // 限制输出长度
+});
+
+console.log(response.choices[0].message.content);    // 回复正文
+console.log(response.usage?.prompt_tokens);          // 输入 token
+console.log(response.usage?.completion_tokens);      // 输出 token
+```
+
+:::
+
 ---
 
 ## 4. 最小多轮对话
 
-```python
+::: code-group
+
+```python [Python]
 import os
 import time
 
@@ -176,6 +245,55 @@ while True:
     print(f"AI：{reply}")
     print(f"[耗时 {elapsed:.2f}s | token {response.usage.total_tokens}]")
 ```
+
+```typescript [TypeScript]
+import OpenAI from 'openai';
+import * as readline from 'node:readline/promises';
+import { stdin as input, stdout as output } from 'node:process';
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY!,   // DeepSeek 的 Key 也填在这里
+  baseURL: process.env.OPENAI_BASE_URL,  // DeepSeek 填 https://api.deepseek.com
+});
+
+type ChatMessage = {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+};
+
+// system 设定角色，之后 user / assistant 交替追加
+const messages: ChatMessage[] = [
+  { role: 'system', content: '你是一个简洁的中文助手。' },
+];
+
+const rl = readline.createInterface({ input, output });
+
+while (true) {
+  const userInput = await rl.question('你：');
+  if (userInput.toLowerCase() === 'quit') {
+    break;
+  }
+
+  messages.push({ role: 'user', content: userInput });  // 1. 追加本轮问题
+
+  const start = Date.now();
+  const response = await client.chat.completions.create({
+    model: 'deepseek-chat',
+    messages,                                           // 2. 每次把整段历史再发一次
+  });
+  const elapsed = (Date.now() - start) / 1000;
+
+  const reply = response.choices[0].message.content ?? '';
+  messages.push({ role: 'assistant', content: reply }); // 3. 回复也要进历史
+
+  console.log(`AI：${reply}`);
+  console.log(`[耗时 ${elapsed.toFixed(2)}s | token ${response.usage?.total_tokens}]`);
+}
+
+rl.close();   // 退出时关闭输入流
+```
+
+:::
 
 三步就是多轮对话的全部：追加问题 → 整包再发 → 把回复也写回历史。想清空上下文，把 `messages` 重建为只剩 system 即可。
 

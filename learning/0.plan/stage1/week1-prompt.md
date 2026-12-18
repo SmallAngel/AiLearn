@@ -24,7 +24,9 @@
 
 ### 实现方式
 
-```python
+::: code-group
+
+```python [Python]
 # OpenAI 流式输出
 response = client.chat.completions.create(
     model="gpt-4o-mini",
@@ -37,14 +39,53 @@ for chunk in response:
         print(chunk.choices[0].delta.content, end="", flush=True)
 ```
 
+```typescript [TypeScript]
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY!,   // DeepSeek 的 Key 也填在这里
+  baseURL: process.env.OPENAI_BASE_URL,  // DeepSeek 填 https://api.deepseek.com
+});
+
+const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
+  { role: 'user', content: '用三句话解释什么是流式输出' },
+];
+
+// OpenAI 流式输出
+const stream = await client.chat.completions.create({
+  model: 'gpt-4o-mini',
+  messages,
+  stream: true,   // 关键参数
+});
+
+for await (const chunk of stream) {
+  const content = chunk.choices[0]?.delta?.content;
+  if (content) {
+    process.stdout.write(content);   // 逐段输出，不换行
+  }
+}
+```
+
+:::
+
 ### 前端处理（SSE）
 
-```javascript
+```typescript [TypeScript]
+// 浏览器原生 EventSource 接收服务端推送的 SSE
 const eventSource = new EventSource('/api/chat');
-eventSource.onmessage = (event) => {
-    const data = JSON.parse(event.data);
+
+eventSource.onmessage = (event: MessageEvent<string>) => {
+    const data: { content: string } = JSON.parse(event.data);  // 每条 data 是一段 JSON 文本
     appendToChat(data.content);
 };
+
+// 把增量内容追加到页面聊天区
+function appendToChat(content: string): void {
+    const chatBox = document.getElementById('chat');
+    if (chatBox) {
+        chatBox.textContent += content;
+    }
+}
 ```
 
 ---
@@ -113,7 +154,9 @@ eventSource.onmessage = (event) => {
 
 ### JSON Mode
 
-```python
+::: code-group
+
+```python [Python]
 response = client.chat.completions.create(
     model="gpt-4o-mini",
     messages=[{
@@ -124,9 +167,33 @@ response = client.chat.completions.create(
 )
 ```
 
+```typescript [TypeScript]
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY!,   // DeepSeek 的 Key 也填在这里
+  baseURL: process.env.OPENAI_BASE_URL,  // DeepSeek 填 https://api.deepseek.com
+});
+
+const response = await client.chat.completions.create({
+  model: 'gpt-4o-mini',
+  messages: [{
+    role: 'user',
+    content: '提取以下文本中的姓名和年龄，以 JSON 格式返回：张三今年25岁',
+  }],
+  response_format: { type: 'json_object' },   // 强制模型输出合法 JSON
+});
+
+console.log(response.choices[0].message.content);   // 预期类似：{"name":"张三","age":25}
+```
+
+:::
+
 ### 解析失败重试
 
-```python
+::: code-group
+
+```python [Python]
 import json
 
 def parse_with_retry(response_text, max_retries=3):
@@ -141,13 +208,58 @@ def parse_with_retry(response_text, max_retries=3):
                 raise
 ```
 
+```typescript [TypeScript]
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY!,   // DeepSeek 的 Key 也填在这里
+  baseURL: process.env.OPENAI_BASE_URL,  // DeepSeek 填 https://api.deepseek.com
+});
+
+// 让模型把不合法的 JSON 修成合法 JSON
+async function fixJson(brokenJson: string): Promise<string> {
+  const response = await client.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages: [
+      { role: 'system', content: '你只输出修复后的合法 JSON，不要任何解释。' },
+      { role: 'user', content: brokenJson },
+    ],
+    response_format: { type: 'json_object' },
+  });
+  return response.choices[0].message.content ?? brokenJson;
+}
+
+async function parseWithRetry<T>(responseText: string, maxRetries = 3): Promise<T> {
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      return JSON.parse(responseText) as T;   // 解析成功直接返回
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) {
+        throw error;   // 非 JSON 语法错误，直接抛出
+      }
+      if (i < maxRetries - 1) {
+        // 让模型修复 JSON
+        responseText = await fixJson(responseText);
+      } else {
+        throw error;   // 最后一次仍失败，向上抛
+      }
+    }
+  }
+  throw new Error('重试次数耗尽');   // 理论不可达，满足返回值类型检查
+}
+```
+
+:::
+
 ---
 
 ## 5. Token 预算与截断策略
 
 ### 计算 Token
 
-```python
+::: code-group
+
+```python [Python]
 import tiktoken
 
 def count_tokens(text, model="gpt-4o-mini"):
@@ -155,9 +267,26 @@ def count_tokens(text, model="gpt-4o-mini"):
     return len(encoding.encode(text))
 ```
 
+```typescript [TypeScript]
+import { encoding_for_model, type TiktokenModel } from 'tiktoken';
+
+function countTokens(text: string, model: TiktokenModel = 'gpt-4o-mini'): number {
+  const encoding = encoding_for_model(model);
+  try {
+    return encoding.encode(text).length;   // 返回文本的 token 数量
+  } finally {
+    encoding.free();   // 释放 WASM 内存
+  }
+}
+```
+
+:::
+
 ### 截断策略
 
-```python
+::: code-group
+
+```python [Python]
 def truncate_messages(messages, max_tokens=4000):
     """保留 system + 最近的对话"""
     system = messages[0]  # 保留 system prompt
@@ -176,6 +305,36 @@ def truncate_messages(messages, max_tokens=4000):
 
     return [system] + truncated
 ```
+
+```typescript [TypeScript]
+type ChatMessage = {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+};
+
+// 保留 system + 最近的对话（countTokens 见上一段）
+function truncateMessages(messages: ChatMessage[], maxTokens = 4000): ChatMessage[] {
+  const system = messages[0];   // 保留 system prompt
+  const history = messages.slice(1);
+
+  // 从最近的消息开始保留
+  const truncated: ChatMessage[] = [];
+  let total = countTokens(system.content);
+
+  for (const msg of history.reverse()) {
+    const msgTokens = countTokens(msg.content);
+    if (total + msgTokens > maxTokens) {
+      break;
+    }
+    truncated.unshift(msg);
+    total += msgTokens;
+  }
+
+  return [system, ...truncated];
+}
+```
+
+:::
 
 ---
 

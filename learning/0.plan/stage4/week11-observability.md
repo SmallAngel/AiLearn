@@ -17,7 +17,9 @@
 
 ### Langfuse
 
-```python
+::: code-group
+
+```python [Python]
 from langfuse import Langfuse
 
 langfuse = Langfuse(
@@ -49,9 +51,60 @@ generation = trace.generation(
 trace.update(output=final_response)
 ```
 
+```typescript [TypeScript]
+// 依赖：langfuse（SDK v2 的 trace API；v3 起改用 startObservation）、openai
+import Langfuse from 'langfuse';
+import OpenAI from 'openai';
+
+const langfuse = new Langfuse({
+  publicKey: 'your-public-key',
+  secretKey: 'your-secret-key',
+  baseUrl: 'https://cloud.langfuse.com',
+});
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+export async function handleChat(messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[]) {
+  // 创建 trace，记录用户与模型元信息
+  const trace = langfuse.trace({
+    name: 'chat_request',
+    userId: 'user_123',
+    metadata: { model: 'gpt-4o-mini' },
+  });
+
+  // 调用模型，拿到完整回复与 token 用量
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages,
+  });
+  const finalResponse = response.choices[0]?.message.content ?? '';
+
+  // 记录 LLM 调用：输入、输出与 token 用量
+  trace.generation({
+    name: 'llm_call',
+    model: 'gpt-4o-mini',
+    input: messages,
+    output: finalResponse,
+    usage: {
+      promptTokens: response.usage?.prompt_tokens ?? 0,
+      completionTokens: response.usage?.completion_tokens ?? 0,
+    },
+  });
+
+  // 结束 trace，写入最终输出
+  trace.update({ output: finalResponse });
+  await langfuse.flushAsync(); // 确保事件发送到 Langfuse 服务端
+  return finalResponse;
+}
+```
+
+:::
+
 ### LangSmith
 
-```python
+::: code-group
+
+```python [Python]
 from langsmith import Client
 
 client = Client(api_key="your-api-key")
@@ -64,6 +117,31 @@ def chat(message):
     response = llm.chat(message)
     return response
 ```
+
+```typescript [TypeScript]
+// 依赖：langsmith、openai
+import { Client, traceable } from 'langsmith';
+import OpenAI from 'openai';
+
+const client = new Client({ apiKey: 'your-api-key' });
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+// traceable 是 Python 中 @traceable 装饰器的等价写法（高阶函数包装）
+const chat = traceable(
+  async (message: string): Promise<string> => {
+    const response = await openai.chat.completions.create({
+      model: 'gpt-4o-mini',
+      messages: [{ role: 'user', content: message }],
+    });
+    return response.choices[0]?.message.content ?? ''; // 返回模型文本
+  },
+  { name: 'chat_request', client }
+);
+
+export { chat };
+```
+
+:::
 
 ---
 
@@ -86,7 +164,9 @@ prompts/
 
 ### 版本管理代码
 
-```python
+::: code-group
+
+```python [Python]
 import json
 from pathlib import Path
 
@@ -137,13 +217,95 @@ class PromptManager:
         current_link.symlink_to(target)
 ```
 
+```typescript [TypeScript]
+// 依赖：Node.js 内置 fs/promises、path
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
+
+interface PromptVersion {
+  version: string;
+  created_at: string;
+}
+
+type VersionMap = Record<string, PromptVersion[]>;
+
+export class PromptManager {
+  private readonly promptsDir: string;
+  private readonly versionsFile: string;
+  private versions: VersionMap = {};
+
+  constructor(promptsDir = 'prompts') {
+    this.promptsDir = path.resolve(promptsDir);
+    this.versionsFile = path.join(this.promptsDir, 'versions.json');
+  }
+
+  // 创建实例时加载版本记录
+  static async create(promptsDir = 'prompts'): Promise<PromptManager> {
+    const manager = new PromptManager(promptsDir);
+    await manager.loadVersions();
+    return manager;
+  }
+
+  private async loadVersions(): Promise<void> {
+    try {
+      const raw = await fs.readFile(this.versionsFile, 'utf-8');
+      this.versions = JSON.parse(raw) as VersionMap;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+        this.versions = {}; // 文件不存在时从空记录开始
+        return;
+      }
+      throw err;
+    }
+  }
+
+  async getPrompt(name: string, version = 'current'): Promise<string> {
+    // version 为 current 时读取软链接，否则读取 <version>.txt
+    const fileName = version === 'current' ? 'current' : `${version}.txt`;
+    const promptFile = path.join(this.promptsDir, name, fileName);
+    return fs.readFile(promptFile, 'utf-8');
+  }
+
+  async createVersion(name: string, content: string, version: string): Promise<void> {
+    const promptDir = path.join(this.promptsDir, name);
+    await fs.mkdir(promptDir, { recursive: true });
+
+    // 保存新版本文件
+    const promptFile = path.join(promptDir, `${version}.txt`);
+    await fs.writeFile(promptFile, content, 'utf-8');
+
+    // 更新版本记录
+    this.versions[name] ??= [];
+    this.versions[name].push({
+      version,
+      created_at: new Date().toISOString(),
+    });
+
+    await fs.writeFile(this.versionsFile, JSON.stringify(this.versions, null, 2), 'utf-8');
+  }
+
+  async rollback(name: string, version: string): Promise<void> {
+    // 回滚：把 current 软链接重新指向指定版本
+    const currentLink = path.join(this.promptsDir, name, 'current');
+    const target = path.join(this.promptsDir, name, `${version}.txt`);
+
+    await fs.rm(currentLink, { force: true });
+    await fs.symlink(target, currentLink, 'file');
+  }
+}
+```
+
+:::
+
 ---
 
 ## 3. Golden Set 回归测试
 
 ### 准备 Golden Set
 
-```python
+::: code-group
+
+```python [Python]
 # golden_set.json
 [
     {
@@ -164,9 +326,42 @@ class PromptManager:
 ]
 ```
 
+```typescript [TypeScript]
+// golden_set.ts - 类型化的 golden set 测试集
+export interface GoldenCase {
+  id: string;
+  input: string;
+  expected_output: string;
+  expected_tools: string[];
+  tags: string[];
+}
+
+export const goldenSet: GoldenCase[] = [
+  {
+    id: 'test_001',
+    input: '北京今天天气怎么样？',
+    expected_output: '北京今天晴天，气温 25 度',
+    expected_tools: ['get_weather'],
+    tags: ['weather', 'basic'],
+  },
+  {
+    id: 'test_002',
+    input: '帮我计算 123 * 456',
+    expected_output: '123 * 456 = 56088',
+    expected_tools: ['calculate'],
+    tags: ['math', 'basic'],
+  },
+  // 共 50 条，其余用例按相同结构补充
+];
+```
+
+:::
+
 ### 回归测试
 
-```python
+::: code-group
+
+```python [Python]
 import pytest
 
 class TestGoldenSet:
@@ -220,13 +415,87 @@ class TestGoldenSet:
         return float(score) > 0.8
 ```
 
+```typescript [TypeScript]
+// 依赖：vitest（测试框架）、openai
+import { describe, it, expect } from 'vitest';
+import OpenAI from 'openai';
+import { goldenSet } from './golden_set';
+import { chat, getLastToolCalls } from '../services/chat';
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+interface CaseResult {
+  id: string;
+  passed: boolean;
+  output: string;
+  expected: string;
+}
+
+// 使用 LLM 评估输出相似度，分数 > 0.8 视为通过
+async function compareOutput(actual: string, expected: string): Promise<boolean> {
+  const prompt = `请评估以下两个回答的相似度，返回 0-1 的分数：
+
+回答 1：${actual}
+回答 2：${expected}
+
+分数：`;
+
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o-mini',
+    messages: [{ role: 'user', content: prompt }],
+  });
+  const score = response.choices[0]?.message.content ?? '0';
+  return Number(score) > 0.8;
+}
+
+// 检查本次调用是否包含期望的工具
+function checkTools(expectedTools: string[]): boolean {
+  const called = getLastToolCalls();
+  return expectedTools.every((tool) => called.includes(tool));
+}
+
+async function runCase(testCase: (typeof goldenSet)[number]): Promise<CaseResult> {
+  const output = await chat(testCase.input);
+  const outputMatch = await compareOutput(output, testCase.expected_output);
+  const toolsMatch = checkTools(testCase.expected_tools);
+
+  return {
+    id: testCase.id,
+    passed: outputMatch && toolsMatch,
+    output,
+    expected: testCase.expected_output,
+  };
+}
+
+describe('Golden Set 回归测试', () => {
+  it('通过率不低于 90%', async () => {
+    const results: CaseResult[] = [];
+
+    for (const testCase of goldenSet) {
+      results.push(await runCase(testCase));
+    }
+
+    // 计算通过率
+    const passed = results.filter((r) => r.passed).length;
+    const passRate = passed / results.length;
+
+    console.log(`通过率：${(passRate * 100).toFixed(2)}%`); // 预期 >= 90.00%
+    expect(passRate).toBeGreaterThanOrEqual(0.9);
+  });
+});
+```
+
+:::
+
 ---
 
 ## 4. Badcase 收集与回流
 
 ### 收集 Badcase
 
-```python
+::: code-group
+
+```python [Python]
 class BadcaseCollector:
     def __init__(self, storage_file="badcases.jsonl"):
         self.storage_file = storage_file
@@ -263,9 +532,83 @@ async def submit_feedback(
     return {"status": "ok"}
 ```
 
+```typescript [TypeScript]
+// 依赖：express、@types/express、Node.js 内置 fs/promises
+import { promises as fs } from 'node:fs';
+import { Router, type Request, type Response } from 'express';
+import { getConversation } from '../services/conversation_service';
+
+interface Feedback {
+  rating: number;
+  comment?: string;
+}
+
+interface Badcase {
+  timestamp: string;
+  input: string;
+  output: string;
+  feedback: Feedback;
+  metadata: Record<string, unknown>;
+}
+
+export class BadcaseCollector {
+  constructor(private readonly storageFile = 'badcases.jsonl') {}
+
+  async collect(
+    userInput: string,
+    output: string,
+    feedback: Feedback,
+    metadata: Record<string, unknown> = {}
+  ): Promise<void> {
+    const badcase: Badcase = {
+      timestamp: new Date().toISOString(),
+      input: userInput,
+      output,
+      feedback,
+      metadata,
+    };
+
+    // 追加一行 JSON（JSONL 格式），便于后续逐行读取
+    await fs.appendFile(this.storageFile, `${JSON.stringify(badcase)}\n`, 'utf-8');
+  }
+}
+
+const collector = new BadcaseCollector();
+const router = Router();
+
+// 用户反馈接口
+router.post('/api/feedback', async (req: Request, res: Response) => {
+  const { conversationId, rating, comment } = req.body as {
+    conversationId: string;
+    rating: number; // 1-5 分
+    comment?: string;
+  };
+
+  const conversation = await getConversation(conversationId);
+
+  if (rating <= 2) {
+    // 低分反馈，收集为 badcase
+    await collector.collect(
+      conversation.lastUserMessage,
+      conversation.lastAssistantMessage,
+      { rating, comment },
+      { conversationId }
+    );
+  }
+
+  res.json({ status: 'ok' });
+});
+
+export default router;
+```
+
+:::
+
 ### Badcase 分析
 
-```python
+::: code-group
+
+```python [Python]
 def analyze_badcases():
     badcases = []
     with open("badcases.jsonl") as f:
@@ -288,9 +631,55 @@ def analyze_badcases():
     return report
 ```
 
+```typescript [TypeScript]
+// 依赖：Node.js 内置 fs/promises
+import { promises as fs } from 'node:fs';
+import { classifyBadcase } from './classifier';
+
+interface BadcaseRecord {
+  timestamp: string;
+  input: string;
+  output: string;
+  feedback: { rating: number; comment?: string };
+  metadata: Record<string, unknown>;
+}
+
+export interface BadcaseReport {
+  total: number;
+  categories: Record<string, number>;
+  recent: BadcaseRecord[];
+}
+
+export async function analyzeBadcases(): Promise<BadcaseReport> {
+  const raw = await fs.readFile('badcases.jsonl', 'utf-8');
+  const badcases: BadcaseRecord[] = raw
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .map((line) => JSON.parse(line) as BadcaseRecord);
+
+  // 分类统计
+  const categories: Record<string, number> = {};
+  for (const badcase of badcases) {
+    const category = classifyBadcase(badcase);
+    categories[category] = (categories[category] ?? 0) + 1;
+  }
+
+  // 生成报告，recent 为最近 10 条
+  return {
+    total: badcases.length,
+    categories,
+    recent: badcases.slice(-10),
+  };
+}
+```
+
+:::
+
 ### 回流为测试用例
 
-```python
+::: code-group
+
+```python [Python]
 def convert_to_test_case(badcase):
     """将 badcase 转换为 golden set 测试用例"""
     # 人工标注正确答案
@@ -311,6 +700,48 @@ def convert_to_test_case(badcase):
         f.seek(0)
         json.dump(golden_set, f, indent=2)
 ```
+
+```typescript [TypeScript]
+// 依赖：Node.js 内置 fs/promises
+import { promises as fs } from 'node:fs';
+import type { GoldenCase } from './golden_set';
+
+interface BadcaseRecord {
+  timestamp: string;
+  input: string;
+  output: string;
+}
+
+type TestCase = GoldenCase & { source: string };
+
+// 将 badcase 转换为 golden set 测试用例
+export async function convertToTestCase(
+  badcase: BadcaseRecord,
+  getHumanLabel: (badcase: BadcaseRecord) => Promise<string>
+): Promise<TestCase> {
+  // 人工标注正确答案
+  const expectedOutput = await getHumanLabel(badcase);
+
+  const testCase: TestCase = {
+    id: `badcase_${badcase.timestamp}`,
+    input: badcase.input,
+    expected_output: expectedOutput,
+    expected_tools: [],
+    tags: ['badcase', 'regression'],
+    source: 'user_feedback',
+  };
+
+  // 读取 golden set 并追加新用例
+  const raw = await fs.readFile('golden_set.json', 'utf-8');
+  const goldenSet = JSON.parse(raw) as TestCase[];
+  goldenSet.push(testCase);
+  await fs.writeFile('golden_set.json', JSON.stringify(goldenSet, null, 2), 'utf-8');
+
+  return testCase;
+}
+```
+
+:::
 
 ---
 
