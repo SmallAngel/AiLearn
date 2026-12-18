@@ -10,11 +10,11 @@
 
 | 阶段 | 周次 | 计划文档 | 代码目录 |
 | --- | --- | --- | --- |
-| 阶段 0 · 全局路线与最小调用 | 第 0 周 | [1.阶段0-全局路线与最小调用.md](1.阶段0-全局路线与最小调用.md) | [`../stage0/deliverable/`](../stage0/deliverable/)、[`../stage0/practice/uv_tst/`](../stage0/practice/uv_tst/) |
-| 阶段 1 · LLM 应用基础 | 第 1–3 周 | [2.阶段1-LLM应用基础.md](2.阶段1-LLM应用基础.md) | [`../stage1/practice/w1-prompt/`](../stage1/practice/w1-prompt/) |
-| 阶段 2 · RAG 检索增强 | 第 4–6 周 | [3.阶段2-RAG检索增强.md](3.阶段2-RAG检索增强.md) | `../stage2/practice/w4~w6/`、`../stage2/deliverable/` |
-| 阶段 3 · Workflow 与 ReAct Agent | 第 7–9 周 | [4.阶段3-Workflow与ReAct.md](4.阶段3-Workflow与ReAct.md) | `../stage3/practice/w7~w9/`、`../stage3/deliverable/` |
-| 阶段 4 · 工程化上线 | 第 10–12 周 | [5.阶段4-工程化上线.md](5.阶段4-工程化上线.md) | `../stage4/practice/w10~w12/`、`../stage4/deliverable/` |
+| 阶段 0 · 全局路线与最小调用 | 第 0 周 | [1.阶段0-全局路线与最小调用.md](1.阶段0-全局路线与最小调用.md) | [`../stage0/deliverable/`](../stage0/deliverable/)、[`../stage0/uv_tst/`](../stage0/uv_tst/) |
+| 阶段 1 · LLM 应用基础 | 第 1–3 周 | [2.阶段1-LLM应用基础.md](2.阶段1-LLM应用基础.md) | [`../stage1/w1-prompt/`](../stage1/w1-prompt/) |
+| 阶段 2 · RAG 检索增强 | 第 4–6 周 | [3.阶段2-RAG检索增强.md](3.阶段2-RAG检索增强.md) | [`../stage2/`](../stage2/)（内容自行组织） |
+| 阶段 3 · Workflow 与 ReAct Agent | 第 7–9 周 | [4.阶段3-Workflow与ReAct.md](4.阶段3-Workflow与ReAct.md) | [`../stage3/`](../stage3/)（内容自行组织） |
+| 阶段 4 · 工程化上线 | 第 10–12 周 | [5.阶段4-工程化上线.md](5.阶段4-工程化上线.md) | [`../stage4/`](../stage4/)（内容自行组织） |
 
 ---
 
@@ -48,6 +48,6 @@
 ## 使用方式
 
 - 开始一个阶段前，先读对应计划文档，把「验收标准」抄到同目录 [`learning-progress.md`](learning-progress.md) 的勾选项里；
-- 每周按 `stageN/week*.md` 的周资料推进，练习代码写进 `../stageN/practice/w*-xxx/`，阶段成果放 `../stageN/deliverable/`；
+- 每周按 `stageN/week*.md` 的周资料推进，练习代码与阶段成果都放在 `../stageN/` 下，目录自行组织；
 - 每周结束后，回到计划文档对应周的「随手记」补三行：这周最大的收获、卡得最久的地方、下周想补上；
 - 阶段结束后回头对一遍验收标准，全部打勾再进入下一阶段，顺序不要跳。

@@ -25,10 +25,10 @@ learning/                      # 学习路线：计划 + 资料 + 代码
 │   ├── learning-progress.md   # 进度跟踪表
 │   ├── 1~5.阶段*.md           # 阶段 0–4 的详细计划
 │   └── stage0~4/              # 各阶段周学习资料（week*.md）
-├── stage0/ … stage4/          # 每个阶段：practice/ 学习代码（按周建 w*-xxx/）+ deliverable/ 提交物
+├── stage0/ … stage4/          # 每个阶段一个目录，内容自行组织（如按周或按项目建子目录）
 ```
 
-计划、周资料与进度跟踪统一放 `0.plan/`，阶段目录只保留代码：`practice/` 放学习过程代码（一周一个子目录），`deliverable/` 放阶段提交物。技术笔记另见仓库根的 [`AiNote/`](../AiNote/)。
+计划、周资料与进度跟踪统一放 `0.plan/`；`stage0/` ~ `stage4/` 每个阶段一个目录，代码与提交物由你自己组织，不预置固定子目录。技术笔记另见仓库根的 [`AiNote/`](../AiNote/)。
 
 ---
 
