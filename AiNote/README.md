@@ -130,8 +130,9 @@ _待补充_
 
 ### typescript（全程）
 
-- 总索引：[TypeScript 环境、常用库与开发索引](typescript/TypeScript-setup.md)
-- 常用库包：[Node.js 服务常用库](typescript/常用库包/Node服务常用库.md) / [Express 安装](typescript/常用库包/express/安装.md) / [Express 使用手册](typescript/常用库包/express/使用手册.md)
+- 总索引：[TypeScript 简介与开发索引](typescript/简介.md)
+- 常用库包：[Node.js 服务常用库](typescript/常用库包/Node服务常用库.md)
+- Express：[1. 安装](typescript/常用库包/express/1.安装.md) / [2. 应用与路由](typescript/常用库包/express/2.应用与路由.md) / [3. 请求与响应](typescript/常用库包/express/3.请求与响应.md) / [4. 中间件](typescript/常用库包/express/4.中间件.md) / [5. 错误处理](typescript/常用库包/express/5.错误处理.md) / [6. 鉴权与安全](typescript/常用库包/express/6.鉴权与安全.md) / [7. 测试与部署](typescript/常用库包/express/7.测试与部署.md) / [8. 全量API参考](typescript/常用库包/express/8.全量API参考.md)
 - 功能模块：[SSE 流式接口](typescript/功能模块/SSE流式接口.md) / [文件上传与下载](typescript/功能模块/文件上传与下载.md)
 - 开发手册：[1. TypeScript 基础与类型手册](typescript/开发手册/1.TypeScript基础与类型手册.md) / [2. Node.js 服务开发手册](typescript/开发手册/2.Node.js服务开发手册.md) / [3. 工程规范与质量保障](typescript/开发手册/3.工程规范与质量保障.md)
 
