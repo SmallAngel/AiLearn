@@ -27,6 +27,7 @@ description: Keep the AiNote VitePress site in docs-site in sync with AiNote mar
 ## 不需要改的东西
 
 - **侧边栏**：`config.mts` 构建时扫描 `AiNote` 目录自动生成，新增 md、新增子目录都会自动出现。空目录不显示（例如 `6.工程化部署`）。
+  - 如果本地 `dev` 服务已在运行，**新增文件或修改文件名后需要重启 `npm run dev`**，侧边栏与路由才会刷新。
 - **路由**：文件路径即 URL，中文和空格由 `encodeURI` 处理，例如 `/3.RAG/1.RAG%20是什么`。
 - **排序**：按 `zh-CN` + `numeric` 自然排序，`2.xxx` 排在 `10.xxx` 前面，靠文件名前缀控制顺序。
 - **图表操作栏**：mermaid 图的缩放 / 拖拽 / 全屏由 `theme/mermaid-zoom.ts` 自动挂到 `.mermaid` 容器上，样式在 `theme/custom.css`，新增页面无需手动加按钮。

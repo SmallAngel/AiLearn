@@ -7,7 +7,7 @@
 > **`AiNote/` 只用来整理 AI 相关技术文档**：概念笔记、原理、工具使用手册、踩坑记录。
 
 - 不属于 AI 主线的内容（学习计划、进度跟踪、可运行代码、学习 / 编写过程记录、周复盘）不放在本目录，统一归仓库根的 `learning/`。
-- `python/`（根级，Python 环境与依赖管理）与 `7.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套环境 / 工具保留，不扩展与 AI 无关的通用主题。
+- `python/`（根级，Python 环境与依赖管理）、`typescript/`（根级，TypeScript / Node.js 环境、常用库包与开发手册）与 `7.工具与安装/`（ollama、pgvector 等）下的非 AI 工具笔记，仅作为 AI 学习路线的配套环境 / 工具保留，不扩展与 AI 无关的通用主题。
 - 学习过程与个人编写记录先写进 `learning/各阶段/notes/`，沉淀成可复用的技术文档后再迁入本目录。
 
 ## 目录说明
@@ -23,6 +23,7 @@
 | `6.工程化部署` | FastAPI、部署、监控、成本与安全 | 阶段 4 |
 | `7.工具与安装` | 环境配置、软件安装；含 `ollama/`、`vLLM/`、`pgvector/`、`chromDB/` | 全程 |
 | `python` | Python 环境与依赖管理（Conda、pip、uv、geopandas 等）、新手语法入门与开发规范 | 全程 |
+| `typescript` | TypeScript / Node.js 环境、常用库包（Express 等）、功能模块与开发手册 | 全程 |
 | `OpenAI` | OpenAI SDK 与兼容端点接口文档（参数以 Python 为主，示例支持 Python / TypeScript / Rust 切换） | 阶段 1 起 |
 
 ### 图片资源
@@ -127,6 +128,13 @@ _待补充_
   - 入门语法：[1. 基础语法、变量与运算符](python/开发规范/1.基础语法、变量与运算符.md) / [2. 数据类型与内置方法](python/开发规范/2.数据类型与内置方法.md) / [3. 流程控制与推导式](python/开发规范/3.流程控制与推导式.md) / [4. 函数、模块与包](python/开发规范/4.函数、模块与包.md) / [5. 类与面向对象](python/开发规范/5.类与面向对象.md) / [6. 异常处理与日志](python/开发规范/6.异常处理与日志.md) / [7. 文件、JSON 与常用标准库](python/开发规范/7.文件、JSON%20与常用标准库.md)
   - 工程规范：[8. 编码风格（PEP 8）](python/开发规范/8.编码风格规范（PEP%208）.md) / [9. 命名与文档字符串](python/开发规范/9.命名与文档字符串规范.md) / [10. 类型注解](python/开发规范/10.类型注解规范.md) / [11. 项目结构与模块组织](python/开发规范/11.项目结构与模块组织规范.md) / [12. 测试与质量保障](python/开发规范/12.测试与质量保障规范.md) / [13. 依赖管理与打包](python/开发规范/13.依赖管理与打包规范.md) / [14. 安全编码](python/开发规范/14.安全编码规范.md)
 
+### typescript（全程）
+
+- 总索引：[TypeScript 环境、常用库与开发索引](typescript/TypeScript-setup.md)
+- 常用库包：[Node.js 服务常用库](typescript/常用库包/Node服务常用库.md) / [Express 安装](typescript/常用库包/express/安装.md) / [Express 使用手册](typescript/常用库包/express/使用手册.md)
+- 功能模块：[SSE 流式接口](typescript/功能模块/SSE流式接口.md) / [文件上传与下载](typescript/功能模块/文件上传与下载.md)
+- 开发手册：[1. TypeScript 基础与类型手册](typescript/开发手册/1.TypeScript基础与类型手册.md) / [2. Node.js 服务开发手册](typescript/开发手册/2.Node.js服务开发手册.md) / [3. 工程规范与质量保障](typescript/开发手册/3.工程规范与质量保障.md)
+
 ### OpenAI（阶段 1 起）
 
 - 总索引：[OpenAI 手册](OpenAI/1.OpenAI手册.md)
@@ -160,5 +168,5 @@ _待补充_
 2. 同一主题只保留一处完整说明，其他位置用相对路径链接指向唯一出处，不复制内容
 3. 代码块补齐必要的 import / 变量，关键行写注释；命令与 API 先核对官方文档或 `--help`
 4. 踩坑记录必须写清：现象 → 原因 → 解法 → 如何避免
-5. 新增或重命名文档后同步更新本 README 索引，并在 `docs-site` 执行 `pnpm build` 验证；不自动 git 提交
+5. 新增或重命名文档后同步更新本 README 索引，并在 `docs-site` 执行 `pnpm build` 验证；如果 `docs-site` 开发服务正在运行，新增文件或修改文件名后需要重启服务；不自动 git 提交
 6. `OpenAI/` 文档独立成册，不引用站内其他文档；`chromDB/` 按官网章节结构与内容组织
