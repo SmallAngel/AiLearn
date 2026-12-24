@@ -1,0 +1,13 @@
+{
+  "name": "week3-function-calling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "第 3 周：function calling 完整流程（JavaScript）",
+  "scripts": {
+    "start": "node chat.js"
+  },
+  "dependencies": {
+    "openai": "^4.77.0"
+  }
+}

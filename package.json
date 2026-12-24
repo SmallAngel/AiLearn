@@ -6,6 +6,7 @@
   "scripts": {
     "dev:site": "npm run dev --prefix docs-site",
     "dev:learn": "npm run dev --prefix docs-learn",
-    "all": "npm run dev:site & npm run dev:learn"
+    "all": "node scripts/run-all.mjs",
+    "week3": "npm run start --prefix learning/stage1/week3"
   }
 }
