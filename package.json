@@ -1,0 +1,11 @@
+{
+  "name": "ailearn-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AiLearn 工作区根目录，用于统一启动 docs-site 与 docs-learn 两个 VitePress 文档站点",
+  "scripts": {
+    "dev:site": "npm run dev --prefix docs-site",
+    "dev:learn": "npm run dev --prefix docs-learn",
+    "all": "npm run dev:site & npm run dev:learn"
+  }
+}
