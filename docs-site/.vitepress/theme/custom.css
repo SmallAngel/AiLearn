@@ -136,6 +136,20 @@ html:not(.dark) .vp-doc :not(pre) > code {
   color: var(--vp-c-text-1);
 }
 
+/* 链接内的行内代码（如表格「类型」列的 [`Timeout`](#类型-timeout)）：
+ * 上面的行内代码规则会把字色统一成正文色，可点击内容就看不出差别了，
+ * 这里恢复品牌色并给浅蓝底，让可点击内容一眼可辨；正文普通行内代码保持深色。 */
+html:not(.dark) .vp-doc a > code {
+  color: var(--vp-c-brand-1);
+  border-color: rgba(22, 93, 255, 0.35);
+  background-color: var(--vp-c-brand-soft);
+}
+
+html:not(.dark) .vp-doc a:hover > code {
+  color: var(--vp-c-brand-2);
+  border-color: rgba(14, 66, 210, 0.55);
+}
+
 html:not(.dark) .vp-doc div[class*='language-'] {
   border: 1px solid var(--vp-c-border);
   border-radius: 6px;
@@ -242,6 +256,18 @@ html.dark {
   --vp-c-tip-soft: rgba(126, 184, 217, 0.14);
   --vp-c-warning-1: #d4b56a;
   --vp-c-warning-soft: rgba(212, 181, 106, 0.14);
+}
+
+/* 链接内的行内代码在暗色下同样用品牌色区分，与浅色模式保持一致 */
+html.dark .vp-doc a > code {
+  color: var(--vp-c-brand-1);
+  border-color: rgba(126, 184, 217, 0.35);
+  background-color: var(--vp-c-brand-soft);
+}
+
+html.dark .vp-doc a:hover > code {
+  color: var(--vp-c-brand-2);
+  border-color: rgba(147, 200, 230, 0.55);
 }
 
 /* ---- 滚动条 ----
